@@ -150,7 +150,7 @@ export function Hero({
             transition={{ duration: 1.3, ease: EASE, delay: 0.05 }}
           />
           <motion.div style={{ y: portraitY }} className="relative mx-auto w-[min(100%,560px)] lg:w-auto lg:max-w-[560px]">
-            <Portrait play={ready} revealLabel={t.reveal} revealTouchLabel={t.revealTouch} className="mx-auto w-full lg:h-[min(74svh,680px)] lg:w-auto" />
+            <Portrait play={ready} revealLabel={t.reveal} className="mx-auto w-full lg:h-[min(74svh,680px)] lg:w-auto" />
           </motion.div>
 
           {/* etiquetas, agrupadas como no Winkie */}
@@ -170,7 +170,7 @@ export function Hero({
 
           {/* desenha · desenvolve · entrega, à mão */}
           <motion.div
-            className="font-hand pointer-events-none absolute right-0 top-[4%] z-20 hidden text-right text-[28px] leading-[0.95] text-ocean sm:block xl:-right-[2%]"
+            className="font-hand pointer-events-none absolute right-[4%] top-[3%] z-20 hidden whitespace-nowrap pr-2 text-right text-[24px] leading-[0.95] text-ocean sm:block lg:hidden xl:block xl:text-[27px]"
             initial={{ opacity: 0, rotate: -4 }}
             animate={ready ? { opacity: 1, rotate: -6 } : {}}
             transition={{ duration: 0.6, delay: 1.5 }}

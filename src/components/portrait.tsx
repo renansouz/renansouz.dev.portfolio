@@ -8,23 +8,20 @@ import { useMedia } from "@/lib/use-media";
 /**
  * Ilustração por cima, foto real por baixo.
  * Com o mouse, um círculo de borda suave mostra a foto em qualquer parte do corpo.
- * No celular, um toque mostra a foto inteira.
+ * No celular fica só a ilustração (piscando e respirando), sem foto.
  * Troque public/renan/ilustracao.webp e photo.webp (mesmo tamanho e mesma pose).
  */
 export function Portrait({
   play,
   revealLabel,
-  revealTouchLabel,
   className = "",
 }: {
   play: boolean;
   revealLabel: string;
-  revealTouchLabel: string;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const touch = useMedia("(hover: none)");
-  const [pinned, setPinned] = useState(false);
   const [hinted, setHinted] = useState(false);
   const [blink, setBlink] = useState(false);
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
@@ -65,27 +62,17 @@ export function Portrait({
     my.set(((e.clientY - b.top) / b.height) * 100);
   };
 
-  const toggleTouch = () => {
-    if (!touch) return;
-    const next = !pinned;
-    setPinned(next);
-    mx.set(50);
-    my.set(40);
-    r.set(next ? 1400 : 0);
-  };
-
   return (
     <motion.div
       ref={ref}
-      className={`group relative aspect-[900/1125] touch-manipulation select-none [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)] ${touch ? "cursor-pointer" : ""} ${className}`}
+      className={`group relative aspect-[900/1125] touch-manipulation select-none [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)] ${className}`}
       onPointerMove={move}
       onPointerEnter={(e) => {
         if (e.pointerType !== "mouse") return;
         setHinted(true);
         r.set(150);
       }}
-      onPointerLeave={() => !pinned && r.set(0)}
-      onClick={toggleTouch}
+      onPointerLeave={() => r.set(0)}
       role="img"
       aria-label="Renan Souza"
       initial={{ clipPath: "inset(100% 0% 0% 0% round 40% 40% 0 0)", y: 40 }}
@@ -107,18 +94,22 @@ export function Portrait({
           className={`object-contain object-bottom ${blink ? "opacity-100" : "opacity-0"}`}
         />
       </motion.div>
-      <motion.div className="absolute inset-0" style={{ WebkitMaskImage: mask, maskImage: mask }}>
-        <Image src="/renan/foto-pescoco.webp" alt="" fill sizes="(max-width: 1024px) 80vw, 560px" className="object-contain object-bottom" />
-      </motion.div>
+      {!touch && (
+        <motion.div className="absolute inset-0" style={{ WebkitMaskImage: mask, maskImage: mask }}>
+          <Image src="/renan/foto-pescoco.webp" alt="" fill sizes="560px" className="object-contain object-bottom" />
+        </motion.div>
+      )}
 
+      {!touch && (
       <motion.span
         className="pointer-events-none absolute left-1/2 top-[6%] -translate-x-1/2 whitespace-nowrap rounded-full bg-ocean/85 px-3 py-1.5 text-[11px] font-medium text-sand backdrop-blur"
         initial={{ opacity: 0, y: 8 }}
-        animate={play && !hinted && !pinned ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+        animate={play && !hinted ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
         transition={{ delay: play && !hinted ? 1.8 : 0, duration: 0.5 }}
       >
-        {touch ? revealTouchLabel : revealLabel}
+        {revealLabel}
       </motion.span>
+      )}
     </motion.div>
   );
 }
