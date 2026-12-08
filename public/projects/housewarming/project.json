@@ -1,0 +1,38 @@
+{
+  "title": "Chá de Casa Nova",
+  "sector": "apps",
+  "country": "BR",
+  "city": "Brasil",
+  "year": 2026,
+  "status": "no-ar",
+  "kind": "pessoal",
+  "order": 9,
+  "vitrine": true,
+  "links": {
+    "live": "https://housewarming-app-orcin.vercel.app",
+    "repo": "https://github.com/renansouz/housewarming-app"
+  },
+  "theme": {
+    "bg": "#FFFFFF",
+    "fg": "#0F172A",
+    "accent": "#3B82F6"
+  },
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind",
+    "Supabase",
+    "PostgreSQL"
+  ],
+  "ods": [],
+  "summary": {
+    "pt": "Lista de presentes online, em português e inglês, que mostra quanto já foi arrecadado em cada item.",
+    "en": "An online gift registry in Portuguese and English that shows how much each item has raised so far.",
+    "es": "Lista de regalos online, en portugués e inglés, que muestra lo recaudado en cada artículo."
+  },
+  "details": {
+    "pt": "O convidado escolhe um presente e contribui com qualquer valor; a barra do item atualiza na hora. Nos prints, nomes e valores são fictícios.",
+    "en": "Guests pick a gift and chip in any amount; the item's bar updates right away. Names and amounts in the screenshots are fictional.",
+    "es": "El invitado elige un regalo y aporta lo que quiera; la barra del artículo se actualiza al momento. Nombres y valores de las imágenes son ficticios."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Neo Voyage",
+  "sector": "turismo",
+  "country": "BR",
+  "city": "São Paulo",
+  "year": 2024,
+  "status": "estudo",
+  "kind": "estudo",
+  "order": 10,
+  "vitrine": true,
+  "links": {
+    "repo": "https://github.com/renansouz/Neo-Exchange-Agency"
+  },
+  "theme": {
+    "bg": "#FFFFFF",
+    "fg": "#212529",
+    "accent": "#CC2126"
+  },
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Bootstrap",
+    "AOS"
+  ],
+  "ods": [],
+  "summary": {
+    "pt": "Site para uma agência de intercâmbio no Canadá: apresenta os programas, mostra os destinos e leva o visitante direto ao contato.",
+    "en": "A website for a study-abroad agency in Canada: it presents the programs, shows the destinations and takes visitors straight to contact.",
+    "es": "Sitio para una agencia de intercambio en Canadá: presenta los programas, muestra los destinos y lleva al visitante directo al contacto."
+  },
+  "details": {
+    "pt": "Programas de voluntariado, trabalho e estágio, galeria de cidades, depoimentos de quem foi e formulário de contato. No celular, os blocos viram carrosséis de arrastar, o menu ocupa a tela com toques grandes e uma barra fixa leva ao contato a qualquer momento.",
+    "en": "Volunteer, work and internship programs, a city gallery, reviews from past travellers and a contact form. On phones the sections become swipeable carousels, the menu fills the screen with large tap targets and a fixed bar leads to contact at any time.",
+    "es": "Programas de voluntariado, trabajo y prácticas, galería de ciudades, testimonios y formulario de contacto. En el móvil los bloques se vuelven carruseles deslizables, el menú ocupa la pantalla con botones grandes y una barra fija lleva al contacto en cualquier momento."
+  }
+}

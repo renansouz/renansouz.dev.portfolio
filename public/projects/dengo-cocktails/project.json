@@ -1,0 +1,24 @@
+{
+  "title": "Dengo Cocktails",
+  "sector": "eventos",
+  "country": "US",
+  "city": "South Florida",
+  "year": 2026,
+  "status": "prototipo",
+  "kind": "cliente",
+  "order": 2,
+  "vitrine": true,
+  "links": {
+    "live": "https://dengo-cocktails.vercel.app"
+  },
+  "theme": {
+    "bg": "#FBE9DD",
+    "fg": "#3A1C14",
+    "accent": "#D9573B"
+  },
+  "summary": {
+    "pt": "Bar móvel para eventos no sul da Flórida. O site, em português e inglês, monta o pedido de orçamento e abre o WhatsApp.",
+    "en": "Mobile event bar in South Florida. The site, in English and Portuguese, builds the quote request and opens WhatsApp.",
+    "es": "Barra móvil para eventos en el sur de Florida. El sitio, en inglés y portugués, arma el pedido de presupuesto y abre WhatsApp."
+  }
+}

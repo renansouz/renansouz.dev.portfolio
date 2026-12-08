@@ -1,0 +1,40 @@
+{
+  "title": "RentEase",
+  "sector": "imobiliario",
+  "country": "CA",
+  "city": "Vancouver",
+  "year": 2025,
+  "status": "no-ar",
+  "kind": "estudo",
+  "order": 8,
+  "vitrine": true,
+  "links": {
+    "live": "https://rentease-greystone.web.app",
+    "repo": "https://github.com/renansouz/rentEase-ng"
+  },
+  "theme": {
+    "bg": "#F1F2F4",
+    "fg": "#14161A",
+    "accent": "#E53935"
+  },
+  "stack": [
+    "Angular 19",
+    "TypeScript",
+    "Firebase",
+    "Firestore",
+    "Tailwind",
+    "Angular Material",
+    "RxJS"
+  ],
+  "ods": [],
+  "summary": {
+    "pt": "Plataforma de aluguel de apartamentos com filtros, favoritos e chat entre dono e inquilino.",
+    "en": "An apartment rental platform with filters, favourites and chat between landlord and tenant.",
+    "es": "Plataforma de alquiler de pisos con filtros, favoritos y chat entre dueño e inquilino."
+  },
+  "details": {
+    "pt": "Login com Firebase, dados no Firestore e mensagens em tempo real. Quem anuncia gerencia os próprios imóveis; o administrador vê todos os usuários. Os anúncios das imagens são fictícios.",
+    "en": "Firebase sign-in, Firestore data and real-time messages. Landlords manage their own listings; the admin sees every user. The listings in the screenshots are fictional.",
+    "es": "Login con Firebase, datos en Firestore y mensajes en tiempo real. Quien publica gestiona sus propios pisos; el administrador ve a todos los usuarios. Los anuncios de las imágenes son ficticios."
+  }
+}

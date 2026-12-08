@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "title": "Renan Souza · Sitios web y sistemas para empresas",
+    "description": "Hago sitios web, catálogos, sistemas y apps para empresas en Brasil y otros países. Hechos desde cero, rápidos en el celular y con contacto directo por WhatsApp."
+  },
+  "intro": {
+    "words": [
+      "Hola",
+      "Olá",
+      "Hello",
+      "Bonjour",
+      "Ciao",
+      "Hallo",
+      "こんにちは",
+      "Hola"
+    ],
+    "skip": "Haz clic o desplázate para entrar",
+    "sound": "Entrar con sonido"
+  },
+  "nav": {
+    "projects": "Proyectos",
+    "services": "Servicios",
+    "process": "Cómo funciona",
+    "about": "Sobre mí",
+    "talk": "Hablemos",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "soundOn": "Activar sonido",
+    "soundOff": "Silenciar"
+  },
+  "whatsapp": {
+    "default": "¡Hola, Renan! Vi tu portafolio y quiero hablar sobre un sitio web.",
+    "likeThis": "¡Hola, Renan! Vi {project} en tu portafolio y quiero algo parecido para mi empresa.",
+    "sector": "¡Hola, Renan! Tengo una empresa de {sector} y quiero hablar sobre un sitio web."
+  },
+  "hero": {
+    "eyebrow": "Sitios web · Tiendas online · Sistemas · Apps",
+    "titleA": "Hago sitios y sistemas",
+    "titleB": "que dan",
+    "titleHighlight": "resultados.",
+    "sub": "Código limpio, diseño moderno y soluciones reales que ayudan a las empresas a crecer, destacarse y generar impacto.",
+    "ctaPrimary": "Hablemos",
+    "ctaSecondary": "Ver proyectos",
+    "proofProjects": "proyectos",
+    "proofCountries": "países",
+    "flagsLabel": "Hice proyectos para empresas en Brasil, Canadá, Estados Unidos y Portugal. Trabajo con cualquier país.",
+    "steps": [
+      "diseña",
+      "desarrolla",
+      "entrega"
+    ],
+    "tags": [
+      "Front-end",
+      "Back-end",
+      "UI/UX",
+      "Sistemas",
+      "✦ IA"
+    ],
+    "reveal": "Pasa el mouse para ver la foto",
+    "revealTouch": "Toca para ver la foto",
+    "deliveredTo": "Clientes por el mundo"
+  },
+  "showcase": {
+    "kicker": "Vitrina",
+    "title": "Proyectos por sector",
+    "lead": "Elige un rubro y mira cómo quedó.",
+    "view": "Ver proyecto",
+    "want": "Quiero uno así",
+    "pause": "Pausar",
+    "play": "Seguir",
+    "all": "Todos los proyectos",
+    "status": {
+      "prototipo": "Prototipo",
+      "no-ar": "En línea",
+      "em-uso": "En uso",
+      "estudo": "Estudio"
+    },
+    "wantSystem": "Quiero un sistema así"
+  },
+  "sectors": {
+    "restaurantes": "Restaurantes",
+    "franquias": "Franquicias",
+    "industria": "Industria",
+    "coaching": "Coaching",
+    "varejo": "Tiendas",
+    "eventos": "Eventos",
+    "apps": "Apps",
+    "sistemas-ia": "Sistemas e IA",
+    "outros": "Otros",
+    "turismo": "Turismo e intercambio",
+    "conteudo": "Blogs y contenido",
+    "saude": "Salud y clínicas",
+    "servicos": "Servicios locales",
+    "educacao": "Educación",
+    "imobiliario": "Inmobiliaria",
+    "financas": "Finanzas"
+  },
+  "services": {
+    "kicker": "Servicios",
+    "title": "Lo que hago por tu empresa",
+    "problem": "Hoy",
+    "solution": "Después",
+    "items": [
+      {
+        "name": "Sitio web y landing page",
+        "problem": "Quien busca tu empresa en Google encuentra un Instagram abandonado desde 2021.",
+        "solution": "Un sitio rápido en el celular, con el dominio a nombre de tu empresa y un botón que abre tu WhatsApp.",
+        "note": "También rehago sitios viejos."
+      },
+      {
+        "name": "Catálogo o tienda online",
+        "problem": "Mandas fotos de productos, una por una, a cada cliente que pregunta el precio.",
+        "solution": "Un catálogo con buscador y precios que tú mismo actualizas. Si hace falta carrito y pago, también.",
+        "note": "Panel sencillo para editar."
+      },
+      {
+        "name": "Sistemas y apps a medida",
+        "problem": "La empresa funciona con tres planillas y nadie sabe cuál es la buena.",
+        "solution": "Un sistema con usuarios, hecho a la forma en que tu equipo ya trabaja, con los datos en un solo lugar.",
+        "note": "Web, celular o ambos."
+      },
+      {
+        "name": "IA en tu negocio",
+        "problem": "Las mismas diez preguntas llegan todos los días y se comen tu mañana.",
+        "solution": "Un asistente que responde con la información de tu empresa y te pasa la conversación cuando hace falta.",
+        "note": "En el sitio o en WhatsApp."
+      }
+    ]
+  },
+  "process": {
+    "kicker": "Cómo funciona",
+    "title": "Tres pasos, sin misterio",
+    "steps": [
+      {
+        "name": "Diseña",
+        "text": "Antes del código, entiendo qué busca tu cliente. Apruebas el diseño antes de que lo construya."
+      },
+      {
+        "name": "Desarrolla",
+        "text": "Lo construyo desde cero y lo sigues en un enlace de vista previa, desde el celular."
+      },
+      {
+        "name": "Entrega",
+        "text": "Sitio en línea, dominio a nombre de tu empresa y 90 días de ajustes incluidos."
+      }
+    ]
+  },
+  "about": {
+    "kicker": "Sobre mí",
+    "statement": "Hoy trabajo con **datos en Vivo**. Fui **System Developer en Canadá**. Y desde **2023** hago sitios y sistemas para empresas.",
+    "linkedin": "Ver en LinkedIn",
+    "workTitle": "Experiencia",
+    "eduTitle": "Formación",
+    "work": [
+      {
+        "when": "Ahora",
+        "name": "Vivo · Telefônica",
+        "role": "Datos y Analytics",
+        "plain": "Una de las mayores operadoras de telefonía de Brasil."
+      },
+      {
+        "when": "2025 – 2026",
+        "name": "Premier",
+        "role": "System Developer · Vancouver",
+        "plain": "Empresa canadiense donde trabajé como desarrollador de sistemas."
+      },
+      {
+        "when": "2023 – hoy",
+        "name": "Proyectos propios",
+        "role": "Sitios y sistemas",
+        "plain": "Para empresas en Brasil, Estados Unidos y Portugal."
+      },
+      {
+        "when": "2024",
+        "name": "Teleperformance",
+        "role": "Analista de Soporte de TI",
+        "plain": "Soporte técnico para clientes de grandes empresas."
+      }
+    ],
+    "edu": [
+      {
+        "name": "FIAP",
+        "role": "Inteligencia Artificial",
+        "plain": "Machine learning, deep learning y redes neuronales."
+      },
+      {
+        "name": "Greystone College",
+        "role": "Frontend Development",
+        "plain": "Diploma en desarrollo web, en Vancouver."
+      },
+      {
+        "name": "Harvard CS50",
+        "role": "Ciencias de la Computación",
+        "plain": "El curso de introducción a la computación de Harvard."
+      },
+      {
+        "name": "ETEC",
+        "role": "Técnico en Desarrollo de Sistemas",
+        "plain": "Donde empecé a programar."
+      }
+    ]
+  },
+  "cta": {
+    "title": "¿Hacemos el tuyo?",
+    "text": "Cuéntame qué hace tu empresa. Te respondo con lo que haría, el plazo y el precio.",
+    "button": "Escribir por WhatsApp",
+    "email": "o manda un correo"
+  },
+  "footer": {
+    "rights": "Hecho desde cero por",
+    "top": "Volver arriba",
+    "pitch": "Sitios, catálogos, sistemas y apps para empresas que quieren ser encontradas y contactadas.",
+    "navTitle": "Navegar",
+    "servicesTitle": "Servicios",
+    "contactTitle": "Contacto",
+    "langTitle": "Idioma",
+    "talk": "Hablemos"
+  },
+  "projects": {
+    "title": "Todos los proyectos",
+    "lead": "Sitios, catálogos, sistemas y apps. Cada uno con su año y cómo está hoy.",
+    "allSectors": "Todos",
+    "back": "Volver a los proyectos",
+    "situation": "Estado",
+    "year": "Año",
+    "place": "Dónde",
+    "type": "Tipo",
+    "visit": "Abrir el sitio",
+    "next": "Siguiente proyecto",
+    "empty": "Todavía no hay proyectos en este sector.",
+    "about": "Sobre el proyecto",
+    "stack": "Hecho con",
+    "ods": "ODS de la ONU",
+    "mobile": "En el móvil",
+    "code": "Ver el código",
+    "odsShort": "ODS"
+  },
+  "ods": {
+    "1": "Fin de la pobreza",
+    "2": "Hambre cero",
+    "3": "Salud y bienestar",
+    "4": "Educación de calidad",
+    "5": "Igualdad de género",
+    "6": "Agua limpia y saneamiento",
+    "7": "Energía asequible y no contaminante",
+    "8": "Trabajo decente y crecimiento económico",
+    "9": "Industria, innovación e infraestructura",
+    "10": "Reducción de las desigualdades",
+    "11": "Ciudades y comunidades sostenibles",
+    "12": "Producción y consumo responsables",
+    "13": "Acción por el clima",
+    "14": "Vida submarina",
+    "15": "Vida de ecosistemas terrestres",
+    "16": "Paz, justicia e instituciones sólidas",
+    "17": "Alianzas para lograr los objetivos"
+  }
+}

@@ -1,0 +1,2 @@
+Coloque aqui o arquivo da música de abertura (mp3, até ~1,5 MB)
+e escreva o caminho em src/lib/site.ts, no campo introTrack.

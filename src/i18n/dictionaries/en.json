@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "title": "Renan Souza · Websites and systems for businesses",
+    "description": "I build websites, catalogues, systems and apps for businesses in Brazil and abroad. Built from scratch, fast on phones, with WhatsApp contact built in."
+  },
+  "intro": {
+    "words": [
+      "Hello",
+      "Olá",
+      "Hola",
+      "Bonjour",
+      "Ciao",
+      "Hallo",
+      "こんにちは",
+      "Hello"
+    ],
+    "skip": "Click or scroll to enter",
+    "sound": "Enter with sound"
+  },
+  "nav": {
+    "projects": "Work",
+    "services": "Services",
+    "process": "How it works",
+    "about": "About",
+    "talk": "Let's talk",
+    "menu": "Menu",
+    "close": "Close",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off"
+  },
+  "whatsapp": {
+    "default": "Hi Renan! I saw your portfolio and I'd like to talk about a website.",
+    "likeThis": "Hi Renan! I saw {project} in your portfolio and I'd like something similar for my business.",
+    "sector": "Hi Renan! I run a {sector} business and I'd like to talk about a website."
+  },
+  "hero": {
+    "eyebrow": "Websites · Online stores · Systems · Apps",
+    "titleA": "I build websites and systems",
+    "titleB": "that get",
+    "titleHighlight": "results.",
+    "sub": "Clean code, modern design and real solutions that help businesses grow, stand out and make an impact.",
+    "ctaPrimary": "Let's talk",
+    "ctaSecondary": "See the work",
+    "proofProjects": "projects",
+    "proofCountries": "countries",
+    "flagsLabel": "I have built projects for companies in Brazil, Canada, the United States and Portugal. I work with any country.",
+    "steps": [
+      "design",
+      "build",
+      "ship"
+    ],
+    "tags": [
+      "Front-end",
+      "Back-end",
+      "UI/UX",
+      "Systems",
+      "✦ AI"
+    ],
+    "reveal": "Hover to see the photo",
+    "revealTouch": "Tap to see the photo",
+    "deliveredTo": "Clients worldwide"
+  },
+  "showcase": {
+    "kicker": "Showcase",
+    "title": "Work by industry",
+    "lead": "Pick an industry and see how it turned out.",
+    "view": "See project",
+    "want": "I want one like this",
+    "pause": "Pause",
+    "play": "Play",
+    "all": "All projects",
+    "status": {
+      "prototipo": "Prototype",
+      "no-ar": "Live",
+      "em-uso": "In use",
+      "estudo": "Study"
+    },
+    "wantSystem": "I want a system like this"
+  },
+  "sectors": {
+    "restaurantes": "Restaurants",
+    "franquias": "Franchises",
+    "industria": "Industry",
+    "coaching": "Coaching",
+    "varejo": "Retail",
+    "eventos": "Events",
+    "apps": "Apps",
+    "sistemas-ia": "Systems & AI",
+    "outros": "Other",
+    "turismo": "Travel and study abroad",
+    "conteudo": "Blogs and content",
+    "saude": "Health and clinics",
+    "servicos": "Local services",
+    "educacao": "Education",
+    "imobiliario": "Real estate",
+    "financas": "Finance"
+  },
+  "services": {
+    "kicker": "Services",
+    "title": "What I can do for your business",
+    "problem": "Now",
+    "solution": "After",
+    "items": [
+      {
+        "name": "Website and landing page",
+        "problem": "People search for your business and find an Instagram page nobody has touched since 2021.",
+        "solution": "A site that loads fast on phones, on a domain in your company's name, with a button that opens your WhatsApp.",
+        "note": "I redo old sites too."
+      },
+      {
+        "name": "Catalogue or online store",
+        "problem": "You send product photos one by one to every customer who asks for a price.",
+        "solution": "A searchable catalogue with prices that you update yourself. Cart and payments too, if you need them.",
+        "note": "Simple admin panel."
+      },
+      {
+        "name": "Custom systems and apps",
+        "problem": "The business runs on three spreadsheets and nobody knows which one is current.",
+        "solution": "A system with logins, built around how your team already works, with the data in one place.",
+        "note": "Web, mobile or both."
+      },
+      {
+        "name": "AI in your business",
+        "problem": "The same ten questions arrive every day and eat your morning.",
+        "solution": "An assistant that answers with your company's information and hands the chat to you when it should.",
+        "note": "On your site or on WhatsApp."
+      }
+    ]
+  },
+  "process": {
+    "kicker": "How it works",
+    "title": "Three steps, no mystery",
+    "steps": [
+      {
+        "name": "Design",
+        "text": "Before any code, I find out what your customers are looking for. You approve the layout before I build it."
+      },
+      {
+        "name": "Build",
+        "text": "I build it from scratch and you follow along on a preview link, from your phone."
+      },
+      {
+        "name": "Ship",
+        "text": "Site live, domain in your company's name and 90 days of fixes included."
+      }
+    ]
+  },
+  "about": {
+    "kicker": "About",
+    "statement": "Today I work with **data at Vivo**. I was a **System Developer in Canada**. And since **2023** I have built websites and systems for companies.",
+    "linkedin": "See on LinkedIn",
+    "workTitle": "Experience",
+    "eduTitle": "Education",
+    "work": [
+      {
+        "when": "Now",
+        "name": "Vivo · Telefônica",
+        "role": "Data & Analytics",
+        "plain": "One of the largest phone carriers in Brazil."
+      },
+      {
+        "when": "2025 – 2026",
+        "name": "Premier",
+        "role": "System Developer · Vancouver",
+        "plain": "Canadian company where I worked as a systems developer."
+      },
+      {
+        "when": "2023 – now",
+        "name": "Independent work",
+        "role": "Websites and systems",
+        "plain": "For businesses in Brazil, the United States and Portugal."
+      },
+      {
+        "when": "2024",
+        "name": "Teleperformance",
+        "role": "IT Support Analyst",
+        "plain": "Technical support for the customers of large companies."
+      }
+    ],
+    "edu": [
+      {
+        "name": "FIAP",
+        "role": "Artificial Intelligence",
+        "plain": "Machine learning, deep learning and neural networks."
+      },
+      {
+        "name": "Greystone College",
+        "role": "Frontend Development",
+        "plain": "Web development diploma, in Vancouver."
+      },
+      {
+        "name": "Harvard CS50",
+        "role": "Computer Science",
+        "plain": "Harvard's introduction to computer science."
+      },
+      {
+        "name": "ETEC",
+        "role": "Systems Development technician",
+        "plain": "Where I started programming."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Shall we build yours?",
+    "text": "Tell me what your business does. I'll reply with what I'd build, the timeline and the price.",
+    "button": "Message me on WhatsApp",
+    "email": "or send an email"
+  },
+  "footer": {
+    "rights": "Built from scratch by",
+    "top": "Back to top",
+    "pitch": "Websites, catalogues, systems and apps for businesses that want to be found and contacted.",
+    "navTitle": "Navigate",
+    "servicesTitle": "Services",
+    "contactTitle": "Contact",
+    "langTitle": "Language",
+    "talk": "Let's talk"
+  },
+  "projects": {
+    "title": "All projects",
+    "lead": "Websites, catalogues, systems and apps. Each one with its year and where it stands today.",
+    "allSectors": "All",
+    "back": "Back to projects",
+    "situation": "Status",
+    "year": "Year",
+    "place": "Where",
+    "type": "Type",
+    "visit": "Open the site",
+    "next": "Next project",
+    "empty": "No projects in this industry yet.",
+    "about": "About the project",
+    "stack": "Built with",
+    "ods": "UN SDGs",
+    "mobile": "On mobile",
+    "code": "See the code",
+    "odsShort": "SDG"
+  },
+  "ods": {
+    "1": "No poverty",
+    "2": "Zero hunger",
+    "3": "Good health and well-being",
+    "4": "Quality education",
+    "5": "Gender equality",
+    "6": "Clean water and sanitation",
+    "7": "Affordable and clean energy",
+    "8": "Decent work and economic growth",
+    "9": "Industry, innovation and infrastructure",
+    "10": "Reduced inequalities",
+    "11": "Sustainable cities and communities",
+    "12": "Responsible consumption and production",
+    "13": "Climate action",
+    "14": "Life below water",
+    "15": "Life on land",
+    "16": "Peace, justice and strong institutions",
+    "17": "Partnerships for the goals"
+  }
+}

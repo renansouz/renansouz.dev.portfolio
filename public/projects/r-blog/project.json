@@ -1,0 +1,37 @@
+{
+  "title": "R-Blog",
+  "sector": "conteudo",
+  "country": "BR",
+  "city": "São Paulo",
+  "year": 2024,
+  "status": "estudo",
+  "kind": "estudo",
+  "order": 11,
+  "vitrine": true,
+  "links": {
+    "live": "https://r-blog-eta.vercel.app",
+    "repo": "https://github.com/renansouz/R-blog-react-MUI"
+  },
+  "theme": {
+    "bg": "#FFFFFF",
+    "fg": "#0B0D0E",
+    "accent": "#2E6BE6"
+  },
+  "stack": [
+    "React",
+    "TypeScript",
+    "Material UI",
+    "Vite"
+  ],
+  "ods": [],
+  "summary": {
+    "pt": "Interface de blog com Material UI: busca, categorias, modo escuro e layout que se ajusta ao celular.",
+    "en": "A blog interface built with Material UI: search, categories, dark mode and a layout that adapts to phones.",
+    "es": "Interfaz de blog con Material UI: búsqueda, categorías, modo oscuro y diseño que se adapta al móvil."
+  },
+  "details": {
+    "pt": "Estudo de componentes e de tema claro e escuro com Material UI e TypeScript.",
+    "en": "A study of components and light and dark theming with Material UI and TypeScript.",
+    "es": "Estudio de componentes y de tema claro y oscuro con Material UI y TypeScript."
+  }
+}

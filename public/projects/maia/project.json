@@ -1,0 +1,49 @@
+{
+  "title": "MAIA",
+  "sector": "sistemas-ia",
+  "country": "BR",
+  "city": "São Paulo",
+  "year": 2025,
+  "status": "no-ar",
+  "kind": "equipe",
+  "order": 5,
+  "vitrine": true,
+  "links": {
+    "live": "https://maia-sompo-seguros.vercel.app",
+    "repo": "https://github.com/renansouz/maia-intelligence-NEXT"
+  },
+  "theme": {
+    "bg": "#FAFAF9",
+    "fg": "#14161A",
+    "accent": "#DF082A"
+  },
+  "stack": [
+    "Python",
+    "FastAPI",
+    "scikit-learn",
+    "SHAP",
+    "Oracle Cloud",
+    "JWT",
+    "Leaflet",
+    "Tailwind"
+  ],
+  "ods": [
+    2,
+    9
+  ],
+  "credit": {
+    "pt": "Projeto em equipe · FIAP · medalha no FIAP NEXT",
+    "en": "Team project · FIAP · medal at FIAP NEXT",
+    "es": "Proyecto en equipo · FIAP · medalla en FIAP NEXT"
+  },
+  "summary": {
+    "pt": "Plataforma para seguradoras de máquinas agrícolas. Junta telemetria do trator, clima e satélite para avisar do risco antes do sinistro.",
+    "en": "A platform for farm-equipment insurers. It combines tractor telemetry, weather and satellite data to flag risk before a claim happens.",
+    "es": "Plataforma para aseguradoras de maquinaria agrícola. Une telemetría del tractor, clima y satélite para avisar del riesgo antes del siniestro."
+  },
+  "details": {
+    "pt": "Dois modelos trabalham juntos: um olha o motor (Isolation Forest sobre dados CAN/J1939) e o outro olha solo e clima (Sentinel-1, SoilGrids, Open-Meteo). Cada alerta chega explicado em linguagem simples, e cada decisão fica gravada numa cadeia de hash para auditoria. Tem telas para seguradora, gestor de frota, operador e técnico de manutenção.",
+    "en": "Two models work together: one watches the engine (Isolation Forest on CAN/J1939 data), the other watches soil and weather (Sentinel-1, SoilGrids, Open-Meteo). Every alert comes explained in plain language, and every decision is written to a hash chain for auditing. There are screens for the insurer, the fleet manager, the operator and the maintenance technician.",
+    "es": "Dos modelos trabajan juntos: uno vigila el motor (Isolation Forest sobre datos CAN/J1939) y el otro el suelo y el clima (Sentinel-1, SoilGrids, Open-Meteo). Cada alerta llega explicada en lenguaje simple y cada decisión queda grabada en una cadena de hash para auditoría. Hay pantallas para la aseguradora, el gestor de flota, el operador y el técnico."
+  }
+}

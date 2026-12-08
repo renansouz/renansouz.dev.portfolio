@@ -1,0 +1,49 @@
+{
+  "title": "Vigia.IA",
+  "sector": "sistemas-ia",
+  "country": "BR",
+  "city": "São Paulo",
+  "year": 2026,
+  "status": "no-ar",
+  "kind": "equipe",
+  "order": 6,
+  "vitrine": true,
+  "links": {
+    "live": "https://vigiaia.vercel.app",
+    "repo": "https://github.com/renansouz/vigia-ia"
+  },
+  "theme": {
+    "bg": "#0A1226",
+    "fg": "#EAF0FF",
+    "accent": "#2F6BFF"
+  },
+  "stack": [
+    "React",
+    "Vite",
+    "Tailwind",
+    "FastAPI",
+    "XGBoost",
+    "Google Earth Engine",
+    "Leaflet",
+    "Docker"
+  ],
+  "ods": [
+    11,
+    13
+  ],
+  "credit": {
+    "pt": "Projeto em equipe de 5 · FIAP, Global Solution 2026",
+    "en": "Team of 5 · FIAP, Global Solution 2026",
+    "es": "Equipo de 5 · FIAP, Global Solution 2026"
+  },
+  "summary": {
+    "pt": "Prevê enchentes com até 48 horas de antecedência usando radar de satélite, previsão de chuva e vazão dos rios, e manda o alerta por e-mail.",
+    "en": "Predicts floods up to 48 hours ahead using satellite radar, rain forecasts and river flow, and sends the alert by email.",
+    "es": "Predice inundaciones con hasta 48 horas de antelación usando radar satelital, pronóstico de lluvia y caudal de los ríos, y envía la alerta por correo."
+  },
+  "details": {
+    "pt": "O radar do Sentinel-1 enxerga através das nuvens. Somado ao Open-Meteo e ao GloFAS, ele alimenta um modelo XGBoost treinado com 5.949 amostras de 10 cidades. O painel mostra o risco no mapa, e a enchente de Porto Alegre em 2024 serve de teste para conferir se o modelo teria avisado a tempo.",
+    "en": "Sentinel-1 radar sees through clouds. Together with Open-Meteo and GloFAS it feeds an XGBoost model trained on 5,949 samples from 10 cities. The dashboard shows risk on a map, and the 2024 Porto Alegre flood is used as a test of whether the model would have warned in time.",
+    "es": "El radar del Sentinel-1 ve a través de las nubes. Junto con Open-Meteo y GloFAS alimenta un modelo XGBoost entrenado con 5.949 muestras de 10 ciudades. El panel muestra el riesgo en el mapa, y la inundación de Porto Alegre en 2024 sirve de prueba para ver si el modelo habría avisado a tiempo."
+  }
+}

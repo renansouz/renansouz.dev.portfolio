@@ -1,0 +1,24 @@
+{
+  "title": "Malvadão Suplementos",
+  "sector": "varejo",
+  "country": "BR",
+  "city": "Rio de Janeiro",
+  "year": 2026,
+  "status": "prototipo",
+  "kind": "cliente",
+  "order": 1,
+  "vitrine": true,
+  "links": {
+    "live": "https://malvadao-prototipo.vercel.app"
+  },
+  "theme": {
+    "bg": "#111111",
+    "fg": "#F5F1E8",
+    "accent": "#E0362C"
+  },
+  "summary": {
+    "pt": "Rede de suplementos com 3 lojas na Ilha do Governador. Catálogo com busca e filtros, e o pedido vai para o WhatsApp da loja com a mensagem pronta.",
+    "en": "Supplement store chain with 3 shops in Rio de Janeiro. A catalogue with search and filters, and orders go to the store's WhatsApp with the message already written.",
+    "es": "Cadena de suplementos con 3 tiendas en Río de Janeiro. Catálogo con buscador y filtros, y el pedido llega al WhatsApp de la tienda con el mensaje ya escrito."
+  }
+}

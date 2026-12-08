@@ -1,0 +1,50 @@
+{
+  "title": "APOKET",
+  "sector": "sistemas-ia",
+  "country": "BR",
+  "city": "São Paulo",
+  "year": 2026,
+  "status": "prototipo",
+  "kind": "equipe",
+  "order": 4,
+  "vitrine": true,
+  "links": {
+    "repo": "https://github.com/renansouz/apoket-global-solution-2026"
+  },
+  "theme": {
+    "bg": "#0B0B0B",
+    "fg": "#F4F1EA",
+    "accent": "#FF6A13"
+  },
+  "stack": [
+    "React",
+    "Vite",
+    "FastAPI",
+    "PostgreSQL + PostGIS",
+    "LangGraph",
+    "scikit-learn",
+    "Leaflet",
+    "Docker"
+  ],
+  "ods": [
+    8,
+    10,
+    11,
+    3
+  ],
+  "credit": {
+    "pt": "Projeto em equipe · FIAP, Global Solution 2026",
+    "en": "Team project · FIAP, Global Solution 2026",
+    "es": "Proyecto en equipo · FIAP, Global Solution 2026"
+  },
+  "summary": {
+    "pt": "Mapa de São Paulo para quem quer abrir um negócio descobrir onde ele faz falta. Cruza dados públicos dos 96 distritos e explica o resultado numa conversa.",
+    "en": "A map of São Paulo that shows people who want to open a business where it is missing. It crosses public data from all 96 districts and explains the result in a chat.",
+    "es": "Un mapa de São Paulo para que quien quiere abrir un negocio vea dónde hace falta. Cruza datos públicos de los 96 distritos y explica el resultado en una conversación."
+  },
+  "details": {
+    "pt": "A Lupa, assistente do app, consulta a base de dados e um modelo de agrupamento (K-Means) e responde separando o que foi medido, o que foi calculado e o que é estimativa. O morador também usa: vê os números do próprio distrito e registra o que falta no bairro. O score aponta onde vale investigar. Não promete faturamento.",
+    "en": "Lupa, the app's assistant, queries the database and a clustering model (K-Means) and answers keeping apart what was measured, what was calculated and what is an estimate. Residents use it too: they see their district's numbers and log what their neighbourhood lacks. The score points to where it is worth looking. It does not promise revenue.",
+    "es": "Lupa, la asistente de la app, consulta la base de datos y un modelo de agrupamiento (K-Means) y responde separando lo medido, lo calculado y lo estimado. El vecino también la usa: ve los números de su distrito y registra lo que falta en el barrio. El score indica dónde vale la pena investigar. No promete facturación."
+  }
+}

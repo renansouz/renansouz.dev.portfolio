@@ -1,0 +1,39 @@
+{
+  "title": "MeetFlow",
+  "sector": "sistemas-ia",
+  "country": "BR",
+  "city": "São Paulo",
+  "year": 2024,
+  "status": "estudo",
+  "kind": "competicao",
+  "order": 7,
+  "vitrine": true,
+  "links": {
+    "repo": "https://github.com/renansouz/MeetFlow-OBC"
+  },
+  "theme": {
+    "bg": "#0B0F1A",
+    "fg": "#EEF0FF",
+    "accent": "#3B3FE0"
+  },
+  "stack": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Tailwind",
+    "shadcn/ui",
+    "React Query",
+    "Zod"
+  ],
+  "ods": [],
+  "summary": {
+    "pt": "Sistema de agendamento: o profissional cadastra serviços e horários, e o cliente marca sozinho.",
+    "en": "A booking system: professionals list their services and hours, and clients book on their own.",
+    "es": "Sistema de reservas: el profesional registra servicios y horarios, y el cliente reserva solo."
+  },
+  "details": {
+    "pt": "Painel do profissional, agenda e fluxo de reserva do cliente. Formulários validados com Zod e dados carregados com React Query.",
+    "en": "Professional dashboard, calendar and the client's booking flow. Forms validated with Zod and data loaded with React Query.",
+    "es": "Panel del profesional, agenda y flujo de reserva del cliente. Formularios validados con Zod y datos con React Query."
+  }
+}

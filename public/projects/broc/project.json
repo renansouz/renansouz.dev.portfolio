@@ -1,0 +1,24 @@
+{
+  "title": "BROC",
+  "sector": "apps",
+  "country": "BR",
+  "city": "Rio de Janeiro",
+  "year": 2026,
+  "status": "no-ar",
+  "kind": "produto",
+  "order": 3,
+  "vitrine": true,
+  "links": {
+    "live": "https://broc-bice.vercel.app"
+  },
+  "theme": {
+    "bg": "#F2F7EC",
+    "fg": "#15301B",
+    "accent": "#3FA34D"
+  },
+  "summary": {
+    "pt": "App de finanças da casa: anota gastos, contas fixas e parcelas do cartão e mostra o resumo do mês. Para quem mora sozinho ou divide a casa.",
+    "en": "Household finance app: logs expenses, fixed bills and card instalments and shows the month's summary. For people who live alone or share a home.",
+    "es": "App de finanzas del hogar: anota gastos, cuentas fijas y cuotas de tarjeta y muestra el resumen del mes. Para quien vive solo o comparte la casa."
+  }
+}
