@@ -45,9 +45,9 @@
     "proofCountries": "países",
     "flagsLabel": "Já fiz projetos para empresas no Brasil, Canadá, Estados Unidos e Portugal. Atendo qualquer país.",
     "steps": [
-      "desenha",
-      "desenvolve",
-      "entrega"
+      "desenho",
+      "desenvolvo",
+      "entrego"
     ],
     "tags": [
       "Front-end",
@@ -103,8 +103,8 @@
     "items": [
       {
         "name": "Site e landing page",
-        "problem": "Quem procura a sua empresa no Google acha um Instagram parado desde 2021.",
-        "solution": "Um site rápido no celular, com o domínio no nome da empresa e um botão que abre o seu WhatsApp.",
+        "problem": "Quem procura a sua empresa no Google não encontra nada.",
+        "solution": "Um site rápido, com domínio próprio e botão direto para o seu WhatsApp.",
         "note": "Também refaço site antigo."
       },
       {
@@ -116,7 +116,7 @@
       {
         "name": "Sistemas e apps sob medida",
         "problem": "A empresa roda em três planilhas e ninguém sabe qual é a versão certa.",
-        "solution": "Um sistema com login, feito para o jeito que a sua equipe já trabalha, com os dados num lugar só.",
+        "solution": "Um sistema com login, feito para o jeito que a sua equipe já trabalha, com os dados em um lugar só.",
         "note": "Web, celular ou os dois."
       },
       {
@@ -132,15 +132,15 @@
     "title": "Três passos, sem mistério",
     "steps": [
       {
-        "name": "Desenha",
+        "name": "Desenho",
         "text": "Antes do código, entendo o que o seu cliente procura. Você aprova o layout antes de eu construir."
       },
       {
-        "name": "Desenvolve",
-        "text": "Construo do zero e você acompanha tudo num link de prévia, do celular."
+        "name": "Desenvolvo",
+        "text": "Construo do zero e você acompanha tudo em um link de prévia, do celular."
       },
       {
-        "name": "Entrega",
+        "name": "Entrego",
         "text": "Site no ar, domínio no nome da sua empresa e 90 dias de ajustes inclusos."
       }
     ]

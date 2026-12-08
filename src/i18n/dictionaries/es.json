@@ -45,9 +45,9 @@
     "proofCountries": "países",
     "flagsLabel": "Hice proyectos para empresas en Brasil, Canadá, Estados Unidos y Portugal. Trabajo con cualquier país.",
     "steps": [
-      "diseña",
-      "desarrolla",
-      "entrega"
+      "diseño",
+      "desarrollo",
+      "entrego"
     ],
     "tags": [
       "Front-end",
@@ -103,8 +103,8 @@
     "items": [
       {
         "name": "Sitio web y landing page",
-        "problem": "Quien busca tu empresa en Google encuentra un Instagram abandonado desde 2021.",
-        "solution": "Un sitio rápido en el celular, con el dominio a nombre de tu empresa y un botón que abre tu WhatsApp.",
+        "problem": "Quien busca tu empresa en Google no encuentra nada.",
+        "solution": "Un sitio rápido, con dominio propio y un botón directo a tu WhatsApp.",
         "note": "También rehago sitios viejos."
       },
       {
@@ -132,15 +132,15 @@
     "title": "Tres pasos, sin misterio",
     "steps": [
       {
-        "name": "Diseña",
+        "name": "Diseño",
         "text": "Antes del código, entiendo qué busca tu cliente. Apruebas el diseño antes de que lo construya."
       },
       {
-        "name": "Desarrolla",
+        "name": "Desarrollo",
         "text": "Lo construyo desde cero y lo sigues en un enlace de vista previa, desde el celular."
       },
       {
-        "name": "Entrega",
+        "name": "Entrego",
         "text": "Sitio en línea, dominio a nombre de tu empresa y 90 días de ajustes incluidos."
       }
     ]
