@@ -5,7 +5,8 @@ import { lang as rootLang } from "next/root-params";
 import { locales, localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { COUNTRY_FLAGS, getProject, getProjects } from "@/lib/projects";
-import { whatsappLink } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
+import { JsonLd, PERSON_ID } from "@/lib/jsonld";
 import { PageTransition } from "@/components/page-transition";
 import { Reveal } from "@/components/reveal";
 import { ProjectStage } from "@/components/project-stage";
@@ -53,6 +54,23 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/projeto
     <PageTransition>
       <main className="px-5 pb-24 pt-32 sm:px-8">
         <div className="mx-auto max-w-[1400px]">
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": p.links.live ? "WebApplication" : "CreativeWork",
+              name: p.title,
+              description: p.details ?? p.summary,
+              url: site.url + localePath(lang, `/projetos/${p.slug}`),
+              ...(p.links.live ? { sameAs: p.links.live, applicationCategory: "BusinessApplication", operatingSystem: "Web" } : {}),
+              ...(p.links.repo ? { codeRepository: p.links.repo } : {}),
+              ...(p.media.desktop ? { image: site.url + p.media.desktop } : {}),
+              dateCreated: String(p.year),
+              inLanguage: lang === "pt" ? "pt-BR" : lang,
+              creator: { "@id": PERSON_ID },
+              keywords: [t.sectors[p.sector], ...p.stack].join(", "),
+              locationCreated: { "@type": "Place", name: p.city, address: { "@type": "PostalAddress", addressCountry: p.country } },
+            }}
+          />
           <Link href={localePath(lang, "/projetos")} transitionTypes={["nav-back"]} className="text-sm font-medium text-muted hover:text-ocean">
             ← {t.projects.back}
           </Link>

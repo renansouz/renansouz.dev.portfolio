@@ -13,6 +13,8 @@ import { FinalCta } from "@/components/final-cta";
 import { SectionHead } from "@/components/section-head";
 import { PageTransition } from "@/components/page-transition";
 import Link from "next/link";
+import { JsonLd, personAndBusiness } from "@/lib/jsonld";
+import { site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { alternates: alternatesFor((await rootLang()) as Locale, "/") };
@@ -49,6 +51,14 @@ export default async function Home() {
       <Intro words={t.intro.words} skipLabel={t.intro.skip} soundLabel={t.intro.sound} />
       <PageTransition>
         <main>
+          <JsonLd
+            data={personAndBusiness({
+              lang,
+              description: t.meta.description,
+              services: t.services.items.map((s: { name: string }) => s.name),
+              url: site.url + localePath(lang, "/"),
+            })}
+          />
           <Hero t={t.hero} proof={proof} waMessage={t.whatsapp.default} projectsHref="#projetos" />
 
           <section id="projetos" className="scroll-mt-24 px-5 pb-20 pt-28 sm:px-8 lg:pt-36">

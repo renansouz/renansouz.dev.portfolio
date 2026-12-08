@@ -36,7 +36,11 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "Renan Souza",
       url: site.url,
       locale: l === "pt" ? "pt_BR" : l === "es" ? "es_ES" : "en_US",
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Renan Souza" }],
     },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: ["/og.jpg"] },
+    authors: [{ name: "Renan Souza", url: site.linkedin }],
+    creator: "Renan Souza",
   };
 }
 

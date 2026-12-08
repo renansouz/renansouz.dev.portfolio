@@ -2,7 +2,7 @@
 export const site = {
   name: "Renan Souza",
   // Formato internacional, só números (ex.: 5521999999999).
-  whatsapp: "5500000000000",
+  whatsapp: "5511956187526",
   email: "renanss2005@gmail.com",
   linkedin: "https://www.linkedin.com/in/renansilvadev",
   github: "https://github.com/renansouz",

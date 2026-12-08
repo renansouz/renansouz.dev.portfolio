@@ -218,7 +218,7 @@
   },
   "projects": {
     "title": "Todos os projetos",
-    "lead": "Sites, catálogos, sistemas e apps. Cada um com o ano e a situação de hoje.",
+    "lead": "Sites, catálogos, sistemas e apps, separados por ramo.",
     "allSectors": "Todos",
     "back": "Voltar para os projetos",
     "situation": "Situação",
