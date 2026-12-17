@@ -11,6 +11,8 @@ import { PageTransition } from "@/components/page-transition";
 import { Reveal } from "@/components/reveal";
 import { ProjectStage } from "@/components/project-stage";
 import { ChatIcon } from "@/components/chat-icon";
+import { ProjectLoader } from "@/components/project-loader";
+import { SoonBadge } from "@/components/soon-badge";
 
 export function generateStaticParams() {
   // Só gera a página nos idiomas em que o projeto tem texto
@@ -51,6 +53,16 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/projeto
   ];
 
   return (
+    <>
+    <ProjectLoader
+      key={p.slug}
+      slug={p.slug}
+      title={p.title}
+      kicker={`${t.sectors[p.sector]} · ${p.city} · ${p.year}`}
+      theme={p.theme}
+      media={p.media}
+      skipLabel={t.projects.skip}
+    />
     <PageTransition>
       <main className="px-5 pb-24 pt-32 sm:px-8">
         <div className="mx-auto max-w-[1400px]">
@@ -76,12 +88,22 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/projeto
           </Link>
           <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-end">
             <div>
+              {p.soon && (
+                <Reveal>
+                  <SoonBadge label={t.projects.soon} className="mb-5" />
+                </Reveal>
+              )}
               <Reveal>
                 <h1 className="font-display text-[clamp(3rem,8vw,7rem)] font-extrabold leading-[0.88] tracking-[-0.05em]">{p.title}</h1>
               </Reveal>
               <Reveal delay={0.08}>
                 <p className="mt-6 max-w-lg text-xl leading-relaxed text-ocean/80">{p.summary}</p>
               </Reveal>
+              {p.soon && (
+                <Reveal delay={0.11}>
+                  <p className="mt-4 max-w-lg text-sm text-muted">{t.projects.soonNote}</p>
+                </Reveal>
+              )}
               <Reveal delay={0.14} className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={whatsappLink(t.whatsapp.likeThis.replace("{project}", p.title))}
@@ -177,5 +199,6 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/projeto
         </div>
       </main>
     </PageTransition>
+    </>
   );
 }

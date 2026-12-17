@@ -49,6 +49,7 @@ export default async function ProjectsPage() {
                         media={p.media}
                         meta={`${COUNTRY_FLAGS[p.country] ?? ""} ${p.city} · ${p.year}`}
                         tags={p.stack.slice(0, 4)}
+                        soon={p.soon ? t.projects.soon : undefined}
                       />
                     </Reveal>
                   ))}

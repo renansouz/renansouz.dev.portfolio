@@ -7,6 +7,7 @@ import { whatsappLink } from "@/lib/site";
 import { useMedia } from "@/lib/use-media";
 import { Screen } from "./screen";
 import { ChatIcon } from "./chat-icon";
+import { SoonBadge } from "./soon-badge";
 
 export type ShowcaseProject = {
   slug: string;
@@ -16,6 +17,7 @@ export type ShowcaseProject = {
   city: string;
   year: number;
   status: string;
+  soon?: boolean;
   summary: string;
   theme: { bg: string; fg: string; accent: string };
   media: { desktop?: string; mobile?: string; loop?: string; poster?: string };
@@ -247,6 +249,7 @@ export function Showcase({
                 </span>
                 <span aria-hidden>·</span>
                 <span>{current.year}</span>
+                {current.soon && <SoonBadge label={t.status["em-breve"]} className="ml-1" />}
               </div>
               <h3 className="font-display mt-3 line-clamp-2 text-[clamp(2rem,3.4vw,3rem)] font-bold leading-none tracking-[-0.035em]">{current.title}</h3>
               {current.credit && <p className="mt-3 truncate text-[13px] text-muted">{current.credit}</p>}

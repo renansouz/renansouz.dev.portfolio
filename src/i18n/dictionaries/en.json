@@ -73,7 +73,8 @@
       "prototipo": "Prototype",
       "no-ar": "Live",
       "em-uso": "In use",
-      "estudo": "Study"
+      "estudo": "Study",
+      "em-breve": "Coming soon"
     },
     "wantSystem": "I want a system like this"
   },
@@ -93,7 +94,11 @@
     "servicos": "Local services",
     "educacao": "Education",
     "imobiliario": "Real estate",
-    "financas": "Finance"
+    "financas": "Finance",
+    "cafe-bistro": "Cafés and bistros",
+    "barbearia": "Barbershops",
+    "academia": "Gyms",
+    "pet": "Pet care"
   },
   "services": {
     "kicker": "Services",
@@ -233,7 +238,10 @@
     "ods": "UN SDGs",
     "mobile": "On mobile",
     "code": "See the code",
-    "odsShort": "SDG"
+    "odsShort": "SDG",
+    "soon": "Coming soon",
+    "soonNote": "The site goes live soon. For now, see the screens here.",
+    "skip": "Click to skip"
   },
   "ods": {
     "1": "No poverty",

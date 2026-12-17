@@ -36,6 +36,7 @@ export default async function Home() {
     city: p.city,
     year: p.year,
     status: p.status,
+    soon: p.soon,
     summary: p.summary,
     theme: p.theme,
     media: p.media,

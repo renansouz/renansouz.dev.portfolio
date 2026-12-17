@@ -6,6 +6,10 @@ import type { Locale } from "@/i18n/config";
 export const SECTORS = [
   // Ordem das abas. Setor sem projeto não aparece. Para um ramo novo, some aqui e nos 3 dicionários.
   "restaurantes",
+  "cafe-bistro",
+  "barbearia",
+  "academia",
+  "pet",
   "franquias",
   "varejo",
   "saude",
@@ -24,7 +28,8 @@ export const SECTORS = [
 ] as const;
 export type Sector = (typeof SECTORS)[number];
 
-export const STATUSES = ["prototipo", "no-ar", "em-uso", "estudo"] as const;
+// "em-breve": pronto, mas ainda sem deploy. Assim que o project.json ganhar "url", vira "no-ar" sozinho.
+export const STATUSES = ["prototipo", "no-ar", "em-uso", "estudo", "em-breve"] as const;
 export type Status = (typeof STATUSES)[number];
 
 export const COUNTRY_FLAGS: Record<string, string> = {
@@ -45,7 +50,10 @@ export type Project = {
   kind: string;
   order: number;
   vitrine: boolean;
+  /** Endereço do site no ar. Vem de "url" (ou do antigo "links.live"). Sem ele, não há botão de visitar. */
   links: { live?: string; repo?: string };
+  /** true quando o status é "em-breve" e ainda não há url: card com selo e página sem botão de visitar. */
+  soon: boolean;
   theme: { bg: string; fg: string; accent: string };
   summary: Partial<Record<Locale, string>> & { pt: string };
   /** Texto mais longo para a página do projeto (opcional). */
@@ -91,6 +99,14 @@ function readProject(slug: string): Project {
   const ods = raw.ods ?? [];
   if (!Array.isArray(ods) || ods.some((n) => !Number.isInteger(n) || n < 1 || n > 17)) fail(slug, `"ods" precisa ser uma lista de números de 1 a 17`);
 
+  const links = { ...((raw.links as Project["links"]) ?? {}) };
+  if (raw.url !== undefined) {
+    if (typeof raw.url !== "string" || !/^https?:\/\//.test(raw.url)) fail(slug, `"url" precisa começar com https://`);
+    links.live = raw.url;
+  }
+  // Ganhou url: sai do "em breve" sem precisar mexer no status.
+  const status = raw.status === "em-breve" && links.live ? "no-ar" : (raw.status as Status);
+
   // Aceita .webp, .png ou .jpg. O primeiro que existir ganha.
   const find = (base: string, exts: string[]) => {
     const ext = exts.find((e) => fs.existsSync(path.join(ROOT, slug, `${base}.${e}`)));
@@ -104,11 +120,12 @@ function readProject(slug: string): Project {
     country: String(raw.country),
     city: String(raw.city),
     year: Number(raw.year),
-    status: raw.status as Status,
+    status,
     kind: String(raw.kind ?? "cliente"),
     order: Number(raw.order ?? 99),
     vitrine: Boolean(raw.vitrine),
-    links: (raw.links as Project["links"]) ?? {},
+    links,
+    soon: status === "em-breve",
     theme: (raw.theme as Project["theme"]) ?? { bg: "#0E2A3A", fg: "#F3EEE4", accent: "#F2B705" },
     summary,
     details: raw.details as Project["details"],

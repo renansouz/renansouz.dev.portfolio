@@ -73,7 +73,8 @@
       "prototipo": "Protótipo",
       "no-ar": "No ar",
       "em-uso": "Em uso",
-      "estudo": "Estudo"
+      "estudo": "Estudo",
+      "em-breve": "Em breve"
     },
     "wantSystem": "Quero um sistema assim"
   },
@@ -93,7 +94,11 @@
     "servicos": "Serviços locais",
     "educacao": "Educação",
     "imobiliario": "Imóveis",
-    "financas": "Finanças"
+    "financas": "Finanças",
+    "cafe-bistro": "Cafés e bistrôs",
+    "barbearia": "Barbearias",
+    "academia": "Academias",
+    "pet": "Pet shops"
   },
   "services": {
     "kicker": "Serviços",
@@ -233,7 +238,10 @@
     "ods": "ODS da ONU",
     "mobile": "No celular",
     "code": "Ver o código",
-    "odsShort": "ODS"
+    "odsShort": "ODS",
+    "soon": "Em breve",
+    "soonNote": "O site entra no ar em breve. Por enquanto, veja as telas aqui.",
+    "skip": "Clique para pular"
   },
   "ods": {
     "1": "Erradicação da pobreza",
