@@ -4,10 +4,13 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
 import { useMedia } from "@/lib/use-media";
+import type { LiquidReveal } from "@/lib/liquid-reveal";
 
 /**
  * Ilustração por cima, foto real por baixo.
- * Com o mouse, um círculo de borda suave mostra a foto em qualquer parte do corpo.
+ * Com o mouse, uma mancha líquida (WebGL) segue o cursor e revela a foto, com borda
+ * ondulando e refração. O efeito carrega sob demanda, depois da abertura; até lá, ou sem
+ * WebGL, ou com prefers-reduced-motion, vale o círculo de borda suave em CSS.
  * No celular fica só a ilustração (piscando e respirando), sem foto.
  * Troque public/renan/ilustracao.webp e photo.webp (mesmo tamanho e mesma pose).
  */
@@ -25,6 +28,34 @@ export function Portrait({
   const [hinted, setHinted] = useState(false);
   const [blink, setBlink] = useState(false);
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const liquidRef = useRef<LiquidReveal | null>(null);
+  const [liquid, setLiquid] = useState(false);
+
+  // Efeito líquido: só com mouse e sem reduced-motion, carregado quando o navegador folga
+  useEffect(() => {
+    if (!play || touch || reduce) return;
+    let alive = true;
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(async () => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const { createLiquidReveal } = await import("@/lib/liquid-reveal");
+      const fx = await createLiquidReveal(canvas, "/renan/foto-pescoco.webp").catch(() => null);
+      if (!alive) return fx?.destroy();
+      if (!fx) return;
+      liquidRef.current = fx;
+      setLiquid(true);
+    });
+    return () => {
+      alive = false;
+      cancel(id);
+      liquidRef.current?.destroy();
+      liquidRef.current = null;
+      setLiquid(false);
+    };
+  }, [play, touch, reduce]);
 
   // Pisca em intervalos irregulares, às vezes duas vezes seguidas, como gente
   useEffect(() => {
@@ -58,8 +89,11 @@ export function Portrait({
   const move = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
     const b = ref.current.getBoundingClientRect();
-    mx.set(((e.clientX - b.left) / b.width) * 100);
-    my.set(((e.clientY - b.top) / b.height) * 100);
+    const x = (e.clientX - b.left) / b.width;
+    const y = (e.clientY - b.top) / b.height;
+    mx.set(x * 100);
+    my.set(y * 100);
+    liquidRef.current?.pointer(x, y);
   };
 
   return (
@@ -71,8 +105,13 @@ export function Portrait({
         if (e.pointerType !== "mouse") return;
         setHinted(true);
         r.set(150);
+        move(e);
+        liquidRef.current?.active(true);
       }}
-      onPointerLeave={() => r.set(0)}
+      onPointerLeave={() => {
+        r.set(0);
+        liquidRef.current?.active(false);
+      }}
       role="img"
       aria-label="Renan Souza"
       initial={{ clipPath: "inset(100% 0% 0% 0% round 40% 40% 0 0)", y: 40 }}
@@ -94,11 +133,12 @@ export function Portrait({
           className={`object-contain object-bottom ${blink ? "opacity-100" : "opacity-0"}`}
         />
       </motion.div>
-      {!touch && (
+      {!touch && !liquid && (
         <motion.div className="absolute inset-0" style={{ WebkitMaskImage: mask, maskImage: mask }}>
           <Image src="/renan/foto-pescoco.webp" alt="" fill sizes="560px" className="object-contain object-bottom" />
         </motion.div>
       )}
+      {!touch && !reduce && <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />}
 
       {!touch && (
       <motion.span
