@@ -73,8 +73,7 @@
       "prototipo": "Prototype",
       "no-ar": "Live",
       "em-uso": "In use",
-      "estudo": "Study",
-      "em-breve": "Coming soon"
+      "estudo": "Study"
     },
     "wantSystem": "I want a system like this"
   },
@@ -239,8 +238,6 @@
     "mobile": "On mobile",
     "code": "See the code",
     "odsShort": "SDG",
-    "soon": "Coming soon",
-    "soonNote": "The site goes live soon. For now, see the screens here.",
     "skip": "Click to skip"
   },
   "ods": {

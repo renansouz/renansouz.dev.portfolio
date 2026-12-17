@@ -14,13 +14,25 @@
     "accent": "#E50B1A"
   },
   "summary": {
-    "pt": "Rede com quatro academias na Ilha do Governador e em Niterói. O site mostra o que cada marca oferece, ajuda a escolher a certa e leva ao WhatsApp da unidade.",
-    "en": "A chain of four gyms in Rio de Janeiro and Niterói. The site shows what each brand offers, helps people pick the right one and takes them to that location's WhatsApp.",
-    "es": "Red de cuatro gimnasios en Río de Janeiro y Niterói. El sitio muestra lo que ofrece cada marca, ayuda a elegir la adecuada y lleva al WhatsApp de cada local."
+    "pt": "Quatro academias num site só: o visitante descobre a unidade certa e cai direto no WhatsApp dela.",
+    "en": "Four gyms on one site: visitors find the right location and land straight in its WhatsApp.",
+    "es": "Cuatro gimnasios en un solo sitio: el visitante encuentra el local adecuado y llega directo a su WhatsApp."
   },
-  "details": {
-    "pt": "Abertura em que o B da marca vira janela para a página. Seletor \"Qual Brave é para você?\" e comparação entre os planos, cada marca com sua cor. Lighthouse no celular: desempenho de 97 a 100 e acessibilidade 100.",
-    "en": "An opening where the brand's B becomes a window into the page. A \"Which Brave is for you?\" picker and a plan comparison, each brand in its own colour. Mobile Lighthouse: performance 97 to 100, accessibility 100.",
-    "es": "Apertura en la que la B de la marca se convierte en ventana a la página. Selector \"¿Qué Brave es para ti?\" y comparación de planes, cada marca con su color. Lighthouse en móvil: rendimiento de 97 a 100 y accesibilidad 100."
+  "destaques": {
+    "pt": [
+      "Desempenho 97–100",
+      "Acessibilidade 100",
+      "WhatsApp por unidade"
+    ],
+    "en": [
+      "Performance 97–100",
+      "Accessibility 100",
+      "WhatsApp per location"
+    ],
+    "es": [
+      "Rendimiento 97–100",
+      "Accesibilidad 100",
+      "WhatsApp por local"
+    ]
   }
 }

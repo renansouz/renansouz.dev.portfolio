@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Screen } from "./screen";
-import { SoonBadge } from "./soon-badge";
 
 export function ProjectCard({
   href,
@@ -10,7 +9,6 @@ export function ProjectCard({
   media,
   meta,
   tags = [],
-  soon,
 }: {
   href: string;
   title: string;
@@ -19,8 +17,6 @@ export function ProjectCard({
   media: { desktop?: string };
   meta: string;
   tags?: string[];
-  /** Texto do selo "Em breve". Sem ele, o card fica como sempre foi. */
-  soon?: string;
 }) {
   return (
     <Link href={href} transitionTypes={["nav-forward"]} className="group block">
@@ -28,7 +24,6 @@ export function ProjectCard({
         <div className="transition-transform duration-[1.6s] ease-[cubic-bezier(.65,0,.35,1)] group-hover:-translate-y-[calc(100%-100cqh)]">
           <Screen src={media.desktop} title={title} summary={summary} theme={theme} sizes="(max-width: 640px) 90vw, 440px" />
         </div>
-        {soon && <SoonBadge label={soon} className="absolute left-3 top-3 shadow-sm" />}
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>

@@ -73,8 +73,7 @@
       "prototipo": "Protótipo",
       "no-ar": "No ar",
       "em-uso": "Em uso",
-      "estudo": "Estudo",
-      "em-breve": "Em breve"
+      "estudo": "Estudo"
     },
     "wantSystem": "Quero um sistema assim"
   },
@@ -239,8 +238,6 @@
     "mobile": "No celular",
     "code": "Ver o código",
     "odsShort": "ODS",
-    "soon": "Em breve",
-    "soonNote": "O site entra no ar em breve. Por enquanto, veja as telas aqui.",
     "skip": "Clique para pular"
   },
   "ods": {

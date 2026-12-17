@@ -14,8 +14,25 @@
     "accent": "#E0362C"
   },
   "summary": {
-    "pt": "Rede de suplementos com 3 lojas na Ilha do Governador. Catálogo com busca e filtros, e o pedido vai para o WhatsApp da loja com a mensagem pronta.",
-    "en": "Supplement store chain with 3 shops in Rio de Janeiro. A catalogue with search and filters, and orders go to the store's WhatsApp with the message already written.",
-    "es": "Cadena de suplementos con 3 tiendas en Río de Janeiro. Catálogo con buscador y filtros, y el pedido llega al WhatsApp de la tienda con el mensaje ya escrito."
+    "pt": "Catálogo das 3 lojas com busca e filtros, e o pedido chega pronto no WhatsApp da loja.",
+    "en": "A catalogue for 3 stores with search and filters, and orders arrive ready on the store's WhatsApp.",
+    "es": "Catálogo de las 3 tiendas con buscador y filtros, y el pedido llega listo al WhatsApp de la tienda."
+  },
+  "destaques": {
+    "pt": [
+      "Catálogo com busca",
+      "Pedido no WhatsApp",
+      "3 lojas"
+    ],
+    "en": [
+      "Searchable catalogue",
+      "WhatsApp orders",
+      "3 stores"
+    ],
+    "es": [
+      "Catálogo con buscador",
+      "Pedido por WhatsApp",
+      "3 tiendas"
+    ]
   }
 }

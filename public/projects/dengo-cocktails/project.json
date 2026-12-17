@@ -14,13 +14,25 @@
     "accent": "#C9A45C"
   },
   "summary": {
-    "pt": "Bar móvel para eventos no sul da Flórida. O site, em português e inglês, monta o pedido de orçamento e abre o WhatsApp.",
-    "en": "Mobile event bar in South Florida. The site, in English and Portuguese, builds the quote request and opens WhatsApp.",
-    "es": "Barra móvil para eventos en el sur de Florida. El sitio, en inglés y portugués, arma el pedido de presupuesto y abre WhatsApp."
+    "pt": "Do site ao pedido de orçamento no WhatsApp em poucos toques, em inglês e português.",
+    "en": "From the site to a WhatsApp quote request in a few taps, in English and Portuguese.",
+    "es": "Del sitio al pedido de presupuesto por WhatsApp en pocos toques, en inglés y portugués."
   },
-  "details": {
-    "pt": "Verde profundo com dourado e fotos em moldura de arco, inspirada no D do logo. O formulário de orçamento monta a mensagem com data, convidados, cidade e tipo de festa e abre o WhatsApp, sem guardar dados. Site completo em inglês e português.",
-    "en": "Deep green with gold and photos in an arch frame inspired by the logo's D. The quote form builds a message with date, guests, city and type of party and opens WhatsApp, without storing any data. Full site in English and Portuguese.",
-    "es": "Verde profundo con dorado y fotos en un marco de arco inspirado en la D del logo. El formulario de presupuesto arma el mensaje con fecha, invitados, ciudad y tipo de fiesta y abre WhatsApp, sin guardar datos. Sitio completo en inglés y portugués."
+  "destaques": {
+    "pt": [
+      "Bilíngue",
+      "Orçamento no WhatsApp",
+      "Feito para o celular"
+    ],
+    "en": [
+      "Bilingual",
+      "WhatsApp quotes",
+      "Built for mobile"
+    ],
+    "es": [
+      "Bilingüe",
+      "Presupuesto por WhatsApp",
+      "Hecho para el móvil"
+    ]
   }
 }

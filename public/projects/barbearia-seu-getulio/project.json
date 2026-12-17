@@ -14,13 +14,25 @@
     "accent": "#8C4524"
   },
   "summary": {
-    "pt": "Barbearia com duas unidades na Ilha do Governador. Horários, preços e contatos estavam espalhados entre Instagram e Linktree; agora o cliente escolhe a unidade e agenda em dois toques.",
-    "en": "A barbershop with two locations in Rio de Janeiro. Hours, prices and contacts were scattered across Instagram and Linktree; now customers pick a location and book in two taps.",
-    "es": "Barbería con dos locales en Río de Janeiro. Horarios, precios y contactos estaban repartidos entre Instagram y Linktree; ahora el cliente elige el local y reserva en dos toques."
+    "pt": "As duas unidades num lugar só, com agendamento em dois toques.",
+    "en": "Both locations in one place, with booking in two taps.",
+    "es": "Los dos locales en un solo lugar, con reserva en dos toques."
   },
-  "details": {
-    "pt": "A primeira versão tinha 3D e rolagem artificial, e o desempenho no celular caiu para 56. Na refatoração, o símbolo da casa passou a conduzir a página com pouca animação: desempenho de 98 a 99 e acessibilidade 100. Cada unidade mostra se está aberta agora.",
-    "en": "The first version had 3D and artificial scrolling, and mobile performance dropped to 56. In the rebuild, the shop's emblem leads the page with restrained motion: performance 98 to 99, accessibility 100. Each location shows whether it is open right now.",
-    "es": "La primera versión tenía 3D y desplazamiento artificial, y el rendimiento en móvil bajó a 56. En la refactorización, el emblema de la casa guía la página con poca animación: rendimiento de 98 a 99 y accesibilidad 100. Cada local muestra si está abierto ahora."
+  "destaques": {
+    "pt": [
+      "Desempenho 98–99",
+      "Acessibilidade 100",
+      "Agenda em 2 toques"
+    ],
+    "en": [
+      "Performance 98–99",
+      "Accessibility 100",
+      "Book in 2 taps"
+    ],
+    "es": [
+      "Rendimiento 98–99",
+      "Accesibilidad 100",
+      "Reserva en 2 toques"
+    ]
   }
 }

@@ -7,6 +7,7 @@
    - `country`: BR, CA, US, PT… (as bandeiras do topo saem daqui).
    - `url`: o endereço do site no ar. Vira o botão "Abrir o site". (O antigo `links.live` continua valendo.)
    - `links.repo`: o GitHub (opcional).
+   - `destaques`: 2 a 4 selos curtos do que o projeto entrega, por idioma (ex.: `{"pt": ["Desempenho 100", "Agenda no WhatsApp"], "en": [...], "es": [...]}`). Aparecem no card, na vitrine e na página. Prefira isso a texto longo.
    - `stack`, `ods`, `details`, `credit`: opcionais.
    - `vitrine: true` coloca o projeto na vitrine da página inicial.
    - `publicado: false` esconde o projeto do site publicado (lista, vitrine, página, sitemap). Ele continua aparecendo no `npm run dev` para você revisar. Para liberar, apague a linha ou troque para `true`.
@@ -18,30 +19,11 @@
    - `loop.mp4`: opcional, um vídeo de 6 a 10 s do celular.
 4. Rode `npm run build`. Se faltar algum campo, o build para e diz qual.
 
-## Projeto pronto, mas ainda sem deploy ("Em breve")
+## Projeto pronto, mas ainda sem deploy
 
-Use `"status": "em-breve"` e não coloque `url`:
+Use `"status": "em-breve"` e não coloque `url`. O site não mostra selo nenhum: o projeto aparece normal, só sem o botão "Abrir o site".
 
-- o card ganha o selo "Em breve" (pt/en/es) e abre só a página do case;
-- a página do case não mostra o botão "Abrir o site".
-
-No dia do deploy, basta acrescentar `"url": "https://..."`. O projeto passa a contar como "no ar" sozinho e o botão aparece. Não precisa mexer no status nem no código.
-
-```json
-{
-  "title": "Barbearia do Zé",
-  "sector": "barbearia",
-  "country": "BR",
-  "city": "Rio de Janeiro",
-  "year": 2026,
-  "status": "em-breve",
-  "kind": "cliente",
-  "order": 1,
-  "vitrine": true,
-  "theme": { "bg": "#111111", "fg": "#F4F1EA", "accent": "#C8A24A" },
-  "summary": { "pt": "…", "en": "…", "es": "…" }
-}
-```
+No dia do deploy, basta acrescentar `"url": "https://..."`. O projeto passa a contar como "no ar" e o botão aparece. Não precisa mexer no status nem no código.
 
 ## Ramo novo
 

@@ -28,7 +28,7 @@ export const SECTORS = [
 ] as const;
 export type Sector = (typeof SECTORS)[number];
 
-// "em-breve": pronto, mas ainda sem deploy. Assim que o project.json ganhar "url", vira "no-ar" sozinho.
+// "em-breve": pronto, mas ainda sem deploy (sem selo no site). Assim que o project.json ganhar "url", vira "no-ar" sozinho.
 export const STATUSES = ["prototipo", "no-ar", "em-uso", "estudo", "em-breve"] as const;
 export type Status = (typeof STATUSES)[number];
 
@@ -54,14 +54,14 @@ export type Project = {
   publicado: boolean;
   /** Endereço do site no ar. Vem de "url" (ou do antigo "links.live"). Sem ele, não há botão de visitar. */
   links: { live?: string; repo?: string };
-  /** true quando o status é "em-breve" e ainda não há url: card com selo e página sem botão de visitar. */
-  soon: boolean;
   theme: { bg: string; fg: string; accent: string };
   summary: Partial<Record<Locale, string>> & { pt: string };
   /** Texto mais longo para a página do projeto (opcional). */
   details?: Partial<Record<Locale, string>>;
   /** Crédito curto, ex.: "Projeto em equipe · FIAP" (opcional). */
   credit?: Partial<Record<Locale, string>>;
+  /** 2 a 4 selos curtos com o que o projeto entrega (ex.: "Desempenho 100"). Aparecem no card e na página. */
+  destaques?: Partial<Record<Locale, string[]>>;
   stack: string[];
   /** Objetivos de Desenvolvimento Sustentável da ONU, de 1 a 17. */
   ods: number[];
@@ -69,10 +69,12 @@ export type Project = {
 };
 
 /** Projeto já com o texto no idioma pedido, pronto para ir ao cliente. */
-export type LocalizedProject = Omit<Project, "summary" | "details" | "credit"> & {
+export type LocalizedProject = Omit<Project, "summary" | "details" | "credit" | "destaques"> & {
   summary: string;
   details?: string;
   credit?: string;
+  /** Selos no idioma pedido; sem eles, vazio. */
+  destaques: string[];
 };
 
 const ROOT = path.join(process.cwd(), "public", "projects");
@@ -104,6 +106,8 @@ function readProject(slug: string): Project {
   if (!summary?.pt) fail(slug, `falta "summary.pt"`);
   const stack = raw.stack ?? [];
   if (!Array.isArray(stack) || stack.some((x) => typeof x !== "string")) fail(slug, `"stack" precisa ser uma lista de textos`);
+  const destaques = raw.destaques as Project["destaques"];
+  if (destaques && Object.values(destaques).some((l) => !Array.isArray(l) || l.some((x) => typeof x !== "string"))) fail(slug, `"destaques" precisa ser {"pt": ["…"], "en": [...], "es": [...]}`);
   const ods = raw.ods ?? [];
   if (!Array.isArray(ods) || ods.some((n) => !Number.isInteger(n) || n < 1 || n > 17)) fail(slug, `"ods" precisa ser uma lista de números de 1 a 17`);
 
@@ -134,11 +138,11 @@ function readProject(slug: string): Project {
     vitrine: Boolean(raw.vitrine),
     publicado: raw.publicado !== false,
     links,
-    soon: status === "em-breve",
     theme: (raw.theme as Project["theme"]) ?? { bg: "#0E2A3A", fg: "#F3EEE4", accent: "#F2B705" },
     summary,
     details: raw.details as Project["details"],
     credit: raw.credit as Project["credit"],
+    destaques,
     stack: stack as string[],
     ods: ods as number[],
     media: {
@@ -168,6 +172,7 @@ export function getProjects(lang: Locale): LocalizedProject[] {
       summary: p.summary[lang] as string,
       details: p.details?.[lang] ?? p.details?.pt,
       credit: p.credit?.[lang] ?? p.credit?.pt,
+      destaques: p.destaques?.[lang] ?? p.destaques?.pt ?? [],
     }));
 }
 

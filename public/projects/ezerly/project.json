@@ -14,13 +14,25 @@
     "accent": "#2FA7A0"
   },
   "summary": {
-    "pt": "Redesign de um app de suplementos com IA. A pessoa fotografa o rótulo, o app lê os ingredientes, aponta repetições e conflitos de horário e monta a rotina do dia de cada pessoa da família.",
-    "en": "A redesign of an AI supplement app. You photograph the label, the app reads the ingredients, flags repeats and timing conflicts and builds a daily routine for each person in the family.",
-    "es": "Rediseño de una app de suplementos con IA. La persona fotografía la etiqueta, la app lee los ingredientes, señala repeticiones y choques de horario y arma la rutina diaria de cada persona de la familia."
+    "pt": "Uma foto do rótulo vira a rotina de suplementos da família, com IA e lembretes.",
+    "en": "One photo of the label becomes the family's supplement routine, with AI and reminders.",
+    "es": "Una foto de la etiqueta se convierte en la rutina de suplementos de la familia, con IA y recordatorios."
   },
-  "details": {
-    "pt": "O app já existe; esta é a proposta de redesign, em aprovação com o dono. Saíram os emojis, a lista corrida e o cadastro de 15 campos; entraram \"Tomei\" e \"Pular\" num toque, rotina por período, cadastro em 3 passos e exames com a faixa de referência. Contraste WCAG AA. Os dados das telas são fictícios.",
-    "en": "The app already exists; this is the redesign proposal, awaiting the owner's approval. Out went the emojis, the flat list and the 15-field sign-up; in came one-tap \"Taken\" and \"Skip\", a routine grouped by time of day, a 3-step sign-up and lab results shown against their reference range. WCAG AA contrast. Screen data is fictional.",
-    "es": "La app ya existe; esta es la propuesta de rediseño, pendiente de aprobación del dueño. Salieron los emojis, la lista corrida y el registro de 15 campos; entraron \"Tomé\" y \"Saltar\" en un toque, rutina por franja del día, registro en 3 pasos y exámenes con su rango de referencia. Contraste WCAG AA. Los datos de las pantallas son ficticios."
+  "destaques": {
+    "pt": [
+      "IA lê o rótulo",
+      "Contraste WCAG AA",
+      "App para iPhone"
+    ],
+    "en": [
+      "AI reads the label",
+      "WCAG AA contrast",
+      "iPhone app"
+    ],
+    "es": [
+      "La IA lee la etiqueta",
+      "Contraste WCAG AA",
+      "App para iPhone"
+    ]
   }
 }
