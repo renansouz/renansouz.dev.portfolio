@@ -8,7 +8,6 @@
   "kind": "cliente",
   "order": 1,
   "vitrine": true,
-  "publicado": false,
   "theme": {
     "bg": "#1C1816",
     "fg": "#F3EAD8",
