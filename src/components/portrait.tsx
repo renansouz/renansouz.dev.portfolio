@@ -8,8 +8,8 @@ import type { LiquidReveal } from "@/lib/liquid-reveal";
 
 /**
  * Ilustração por cima, foto real por baixo.
- * Com o mouse, uma mancha líquida (WebGL) segue o cursor e revela a foto, com borda
- * ondulando e refração. O efeito carrega sob demanda, depois da abertura; até lá, ou sem
+ * Com o mouse, bolhas líquidas (WebGL) seguem o cursor e revelam a foto; quando o
+ * mouse para ou sai, a mancha se desfaz. O efeito carrega sob demanda, depois da abertura; até lá, ou sem
  * WebGL, ou com prefers-reduced-motion, vale o círculo de borda suave em CSS.
  * No celular fica só a ilustração (piscando e respirando), sem foto.
  * Troque public/renan/ilustracao.webp e photo.webp (mesmo tamanho e mesma pose).

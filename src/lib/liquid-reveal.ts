@@ -1,7 +1,8 @@
 /**
  * Revelação líquida do retrato (WebGL puro, sem dependências).
- * Um rastro do cursor é desenhado num canvas 2D pequeno; o shader usa esse rastro,
- * deforma a borda com ruído animado e refrata a foto perto da borda.
+ * O cursor solta bolhas que encolhem e somem; num canvas 2D pequeno elas se somam
+ * como metaballs, e o shader corta esse campo com borda nítida e ondulada.
+ * Mexeu, aparece a foto; parou ou saiu, a mancha se desfaz.
  * Carregado sob demanda pelo Portrait, só em telas com mouse e sem reduced-motion.
  */
 
@@ -33,27 +34,14 @@ float fbm(vec2 p) {
 }
 
 void main() {
-  vec2 q = uv * uAspect * 4.0;
-  float n = fbm(q + vec2(uTime * 0.18, -uTime * 0.12));
-  float n2 = fbm(q * 1.7 - vec2(uTime * 0.1, uTime * 0.21));
-
-  float trail = texture2D(uTrail, uv + (vec2(n, n2) - 0.5) * 0.05).a;
-  float field = trail + (n - 0.5) * 0.55;
-  float m = smoothstep(0.43, 0.47, field);
-  float edge = smoothstep(0.36, 0.45, field) * (1.0 - smoothstep(0.45, 0.56, field));
-
-  // refração: a foto escorre perto da borda e ondula de leve por dentro
-  vec2 disp = (vec2(n2, n) - 0.5) * (0.045 * edge + 0.006 * m);
-  vec4 c = texture2D(uPhoto, uv + disp);
-  float r = texture2D(uPhoto, uv + disp * 1.9 + vec2(0.004, 0.0) * edge).r;
-  float b = texture2D(uPhoto, uv + disp * 0.4 - vec2(0.004, 0.0) * edge).b;
-  vec3 col = vec3(r, c.g, b);
-
-  // brilho fino na borda, como menisco de líquido
-  col += vec3(0.85, 0.95, 1.0) * smoothstep(0.6, 1.0, edge) * m * 0.22;
-
+  // campo tipo metaball: bolhas do rastro somadas + ondulação lenta na borda
+  vec2 q = uv * uAspect * 3.2;
+  float n = fbm(q + vec2(uTime * 0.22, -uTime * 0.16));
+  float field = texture2D(uTrail, uv).a + (n - 0.5) * 0.3;
+  float m = smoothstep(0.48, 0.52, field);
+  vec4 c = texture2D(uPhoto, uv);
   float a = c.a * m;
-  gl_FragColor = vec4(col * a, a);
+  gl_FragColor = vec4(c.rgb * a, a);
 }
 `;
 
@@ -119,8 +107,8 @@ export async function createLiquidReveal(canvas: HTMLCanvasElement, src: string)
 
   // rastro: canvas pequeno, o shader suaviza o resto
   const trail = document.createElement("canvas");
-  trail.width = 144;
-  trail.height = 180;
+  trail.width = 192;
+  trail.height = 240;
   const tx = trail.getContext("2d")!;
 
   texture(0, img);
@@ -149,16 +137,20 @@ export async function createLiquidReveal(canvas: HTMLCanvasElement, src: string)
 
   const target = { x: 0.5, y: 0.35 };
   const pos = { x: 0.5, y: 0.35 };
+  type Drop = { x: number; y: number; r: number; life: number };
+  let drops: Drop[] = [];
   let on = false;
-  let radius = 0;
-  let energy = 0;
+  let speed = 0;
+  let head = 0;
   let raf = 0;
   const t0 = performance.now();
+  const W = trail.width, H = trail.height;
+  const R = W * 0.26;
 
   const blob = (x: number, y: number, r: number) => {
     const g = tx.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, "rgba(0,0,0,1)");
-    g.addColorStop(0.5, "rgba(0,0,0,0.7)");
+    g.addColorStop(0.5, "rgba(0,0,0,0.62)");
     g.addColorStop(1, "rgba(0,0,0,0)");
     tx.fillStyle = g;
     tx.beginPath();
@@ -172,33 +164,39 @@ export async function createLiquidReveal(canvas: HTMLCanvasElement, src: string)
   };
 
   const frame = (now: number) => {
-    radius += ((on ? 1 : 0) - radius) * (on ? 0.09 : 0.12);
+    const px = pos.x * W, py = pos.y * H;
+    pos.x += (target.x - pos.x) * 0.32;
+    pos.y += (target.y - pos.y) * 0.32;
+    const x = pos.x * W, y = pos.y * H;
+    const d = Math.hypot(x - px, y - py);
+    speed += (d - speed) * 0.2;
 
-    // o rastro some devagar, como líquido assentando
-    tx.globalCompositeOperation = "destination-out";
-    tx.fillStyle = "rgba(0,0,0,0.075)";
-    tx.fillRect(0, 0, trail.width, trail.height);
-    tx.globalCompositeOperation = "source-over";
-
-    const px = pos.x, py = pos.y;
-    pos.x += (target.x - pos.x) * 0.2;
-    pos.y += (target.y - pos.y) * 0.2;
-    const r = radius * trail.width * 0.2;
-    if (r > 0.5) {
-      const steps = Math.min(8, Math.ceil(Math.hypot(pos.x - px, pos.y - py) * trail.width / 3) + 1);
+    // solta gotas ao longo do caminho; mais rápido, gotas maiores
+    if (on && d > 0.25) {
+      const size = R * (0.65 + Math.min(speed / 5, 1) * 0.45);
+      const steps = Math.min(12, Math.ceil(d / (size * 0.22)));
       for (let i = 1; i <= steps; i++) {
         const k = i / steps;
-        blob((px + (pos.x - px) * k) * trail.width, (py + (pos.y - py) * k) * trail.height, r);
+        drops.push({ x: px + (x - px) * k, y: py + (y - py) * k, r: size * (0.85 + Math.random() * 0.3), life: 1 });
       }
     }
+    // a gota sob o cursor cresce com o movimento e murcha quando ele para
+    head += ((on ? Math.min(speed / 1.6, 1) : 0) * R - head) * 0.12;
+
+    tx.clearRect(0, 0, W, H);
+    tx.globalCompositeOperation = "lighter";
+    drops = drops.filter((p) => (p.life -= 0.02) > 0);
+    for (const p of drops) blob(p.x, p.y, p.r * Math.pow(p.life, 0.7));
+    if (head > 0.5) blob(x, y, head);
+    tx.globalCompositeOperation = "source-over";
 
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, trailTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, trail);
     draw(now);
 
-    energy = on ? 90 : energy - 1;
-    raf = energy > 0 ? requestAnimationFrame(frame) : 0;
+    const busy = (on && speed > 0.02) || drops.length > 0 || head > 0.5;
+    raf = busy ? requestAnimationFrame(frame) : 0;
   };
 
   const wake = () => {
@@ -209,14 +207,14 @@ export async function createLiquidReveal(canvas: HTMLCanvasElement, src: string)
     pointer(x, y) {
       target.x = x;
       target.y = y;
-      if (!on && radius < 0.02) {
+      if (!on && !raf) {
         pos.x = x;
         pos.y = y;
       }
+      wake();
     },
     active(v) {
       on = v;
-      if (v) energy = 90;
       wake();
     },
     destroy() {
