@@ -40,6 +40,9 @@ export default async function Home() {
     theme: p.theme,
     reel: reels[i],
     seals: p.destaques,
+    // Tecnologia de verdade de cada projeto; nos sites de cliente, também o padrão de engenharia que todo site segue.
+    stack: p.stack.slice(0, p.kind === "cliente" ? 2 : 4),
+    practices: p.kind === "cliente" && p.sector !== "apps",
     href: localePath(lang, `/projetos/${p.slug}`),
     flag: COUNTRY_FLAGS[p.country] ?? "",
   }));

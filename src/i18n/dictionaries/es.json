@@ -76,16 +76,16 @@
       "estudo": "Estudio"
     },
     "wantSystem": "Quiero un sistema así",
-    "quality": "En todo proyecto",
-    "pillars": [
-      "Rendimiento",
-      "Accesibilidad",
-      "SEO",
-      "Tecnología actual"
-    ],
+    "quality": "Por dentro",
     "prev": "Proyecto anterior",
     "next": "Próximo proyecto",
-    "screens": "pantallas"
+    "screens": "pantallas",
+    "practices": [
+      "Core Web Vitals",
+      "WCAG 2.2 AA",
+      "SEO local + datos estructurados",
+      "Listo para búsquedas con IA"
+    ]
   },
   "sectors": {
     "restaurantes": "Restaurantes y bares",

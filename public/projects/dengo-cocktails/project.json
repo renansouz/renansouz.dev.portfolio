@@ -17,5 +17,9 @@
     "pt": "Do site ao pedido de orçamento no WhatsApp em poucos toques, em inglês e português.",
     "en": "From the site to a WhatsApp quote request in a few taps, in English and Portuguese.",
     "es": "Del sitio al pedido de presupuesto por WhatsApp en pocos toques, en inglés y portugués."
-  }
+  },
+  "stack": [
+    "JavaScript sem framework",
+    "Site estático"
+  ]
 }

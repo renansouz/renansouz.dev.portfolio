@@ -25,6 +25,10 @@ export type ShowcaseProject = {
   flag: string;
   /** Só notas 100 medidas (ex.: "Desempenho 100"). Nada de número quebrado nem detalhe de ficha técnica. */
   seals: string[];
+  /** Tecnologias reais do projeto (Next.js, Astro, FastAPI…). */
+  stack: string[];
+  /** Site de cliente: mostra o padrão que todo site segue (Core Web Vitals, WCAG, SEO local, buscas com IA). */
+  practices: boolean;
 };
 
 type T = {
@@ -34,7 +38,7 @@ type T = {
   pause: string;
   play: string;
   quality: string;
-  pillars: string[];
+  practices: string[];
   prev: string;
   next: string;
 };
@@ -194,7 +198,7 @@ export function Showcase({
               <h3 className="font-display mt-3 line-clamp-2 text-[clamp(2rem,3.4vw,3rem)] font-bold leading-none tracking-[-0.035em]">{current.title}</h3>
               <p className="mt-4 line-clamp-3 max-w-md text-base leading-relaxed text-muted">{current.summary}</p>
 
-              {/* o "suor técnico": o mesmo cuidado em todo projeto, sem ficha técnica */}
+              {/* o "suor técnico": notas 100, a tecnologia real e, nos sites de cliente, o padrão de engenharia */}
               <div className="mt-6 max-w-md">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{t.quality}</p>
                 <ul className="mt-2.5 flex flex-wrap gap-1.5">
@@ -204,17 +208,20 @@ export function Showcase({
                       {s}
                     </li>
                   ))}
-                  {t.pillars
-                    // "Desempenho 100" já diz "Desempenho": não repete
-                    .filter((s) => !current.seals.some((x) => x.startsWith(s)))
-                    .map((s) => (
-                    <li key={s} className="inline-flex items-center gap-1.5 rounded-full border border-ocean/15 bg-white/50 px-3 py-1.5 text-[12px] font-semibold text-ocean/85">
-                      <svg viewBox="0 0 12 12" className="h-3 w-3 text-[#30A46C]" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                        <path d="M2.5 6.2 5 8.5l4.5-5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+                  {current.stack.map((s) => (
+                    <li key={s} className="rounded-full bg-ocean/[0.06] px-3 py-1.5 font-mono text-[11.5px] font-medium text-ocean/85">
                       {s}
                     </li>
                   ))}
+                  {current.practices &&
+                    t.practices.map((s) => (
+                      <li key={s} className="inline-flex items-center gap-1.5 rounded-full border border-ocean/15 bg-white/50 px-3 py-1.5 text-[12px] font-semibold text-ocean/85">
+                        <svg viewBox="0 0 12 12" className="h-3 w-3 text-[#30A46C]" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                          <path d="M2.5 6.2 5 8.5l4.5-5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        {s}
+                      </li>
+                    ))}
                 </ul>
               </div>
 

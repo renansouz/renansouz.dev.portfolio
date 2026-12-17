@@ -17,5 +17,10 @@
     "pt": "Catálogo das 3 lojas com busca e filtros, e o pedido chega pronto no WhatsApp da loja.",
     "en": "A catalogue for 3 stores with search and filters, and orders arrive ready on the store's WhatsApp.",
     "es": "Catálogo de las 3 tiendas con buscador y filtros, y el pedido llega listo al WhatsApp de la tienda."
-  }
+  },
+  "stack": [
+    "Astro",
+    "TypeScript",
+    "Vitest"
+  ]
 }

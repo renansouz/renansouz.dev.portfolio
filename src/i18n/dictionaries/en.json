@@ -76,16 +76,16 @@
       "estudo": "Study"
     },
     "wantSystem": "I want a system like this",
-    "quality": "In every project",
-    "pillars": [
-      "Performance",
-      "Accessibility",
-      "SEO",
-      "Modern stack"
-    ],
+    "quality": "Under the hood",
     "prev": "Previous project",
     "next": "Next project",
-    "screens": "screens"
+    "screens": "screens",
+    "practices": [
+      "Core Web Vitals",
+      "WCAG 2.2 AA",
+      "Local SEO + structured data",
+      "Ready for AI search"
+    ]
   },
   "sectors": {
     "restaurantes": "Restaurants & bars",
