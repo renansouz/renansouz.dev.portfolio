@@ -6,20 +6,16 @@ import { getImageProps } from "next/image";
 
 type Theme = { bg: string; fg: string; accent: string };
 
-export const LOADER_SEEN_KEY = "rs-pl:";
-
 /**
  * Abertura de projeto: print em tela cheia com zoom lento, título subindo e barra fina.
  * Dura ~1,2 s, toda a animação é CSS (globals.css, "Abertura de projeto"), então roda
  * desde a primeira pintura, antes do React hidratar.
  *
- * - Uma vez por projeto em cada sessão (sessionStorage).
- * - Some com "reduzir movimento" e quando já foi vista (o script do <head> esconde antes de pintar).
+ * - Toda vez que um projeto é aberto. Some com "reduzir movimento".
  * - Clique, toque ou tecla pulam.
  * - position: fixed por cima da página: não empurra nada (CLS zero).
  */
 export function ProjectLoader({
-  slug,
   title,
   kicker,
   theme,
@@ -41,19 +37,14 @@ export function ProjectLoader({
   if (wide?.srcSet) preload(wide.src, { as: "image", imageSrcSet: wide.srcSet, imageSizes: "100vw", fetchPriority: "high", media: tall ? "(orientation: landscape)" : undefined });
   if (tall?.srcSet) preload(tall.src, { as: "image", imageSrcSet: tall.srcSet, imageSizes: "100vw", fetchPriority: "high", media: wide ? "(orientation: portrait)" : undefined });
 
-  // Antes de pintar: decide se aparece. Em navegação dentro do site não há flash.
+  // Antes de pintar: só some com "reduzir movimento". Abre toda vez que um projeto é aberto.
+  // (Antes guardava "já vi" no sessionStorage dentro deste efeito; no modo estrito do React o efeito roda
+  // duas vezes, a segunda já lia "visto" e a abertura nunca aparecia. E na mesma sessão só aparecia uma vez.)
   useLayoutEffect(() => {
-    const html = document.documentElement;
-    let seen = html.dataset.pl === "skip";
-    delete html.dataset.pl;
-    try {
-      seen ||= sessionStorage.getItem(LOADER_SEEN_KEY + slug) === "1";
-      sessionStorage.setItem(LOADER_SEEN_KEY + slug, "1");
-    } catch {}
     // De propósito antes de pintar: com setTimeout a abertura piscaria por um quadro.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) setState("off");
-  }, [slug]);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setState("off");
+  }, []);
 
   useEffect(() => {
     if (state === "off") return;

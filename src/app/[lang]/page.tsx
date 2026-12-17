@@ -2,7 +2,7 @@ import { lang as rootLang } from "next/root-params";
 import type { Metadata } from "next";
 import { alternatesFor, localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { COUNTRY_FLAGS, getProjects, getProof, sectorsWithProjects } from "@/lib/projects";
+import { COUNTRY_FLAGS, SECTOR_COLORS, getProjects, getProof, measureReel, sectorsWithProjects } from "@/lib/projects";
 import { Intro } from "@/components/intro";
 import { Hero } from "@/components/hero";
 import { Showcase } from "@/components/showcase";
@@ -28,20 +28,18 @@ export default async function Home() {
   const sectors = sectorsWithProjects(vitrine);
   const proof = getProof();
 
-  const showcaseProjects = vitrine.map((p) => ({
+  const reels = await Promise.all(vitrine.map((p) => measureReel(p.reel)));
+  const showcaseProjects = vitrine.map((p, i) => ({
     slug: p.slug,
     title: p.title,
     sector: p.sector,
     country: p.country,
     city: p.city,
     year: p.year,
-    status: p.status,
     summary: p.summary,
     theme: p.theme,
-    media: p.media,
-    stack: p.destaques.length ? p.destaques : p.stack,
-    credit: p.credit,
-    ods: p.ods,
+    reel: reels[i],
+    seals: p.destaques,
     href: localePath(lang, `/projetos/${p.slug}`),
     flag: COUNTRY_FLAGS[p.country] ?? "",
   }));
@@ -69,7 +67,7 @@ export default async function Home() {
                   {t.showcase.all} <span aria-hidden>→</span>
                 </Link>
               </div>
-              <Showcase projects={showcaseProjects} sectors={sectors} sectorLabels={t.sectors} t={{ ...t.showcase, odsShort: t.projects.odsShort }} odsNames={t.ods} wantTemplate={t.whatsapp.likeThis} />
+              <Showcase projects={showcaseProjects} sectors={sectors} sectorLabels={t.sectors} sectorColors={SECTOR_COLORS} t={t.showcase} wantTemplate={t.whatsapp.likeThis} />
             </div>
           </section>
 

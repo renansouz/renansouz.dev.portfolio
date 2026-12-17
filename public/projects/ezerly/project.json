@@ -17,22 +17,5 @@
     "pt": "Uma foto do rótulo vira a rotina de suplementos da família, com IA e lembretes.",
     "en": "One photo of the label becomes the family's supplement routine, with AI and reminders.",
     "es": "Una foto de la etiqueta se convierte en la rutina de suplementos de la familia, con IA y recordatorios."
-  },
-  "destaques": {
-    "pt": [
-      "IA lê o rótulo",
-      "Contraste WCAG AA",
-      "App para iPhone"
-    ],
-    "en": [
-      "AI reads the label",
-      "WCAG AA contrast",
-      "iPhone app"
-    ],
-    "es": [
-      "La IA lee la etiqueta",
-      "Contraste WCAG AA",
-      "App para iPhone"
-    ]
   }
 }

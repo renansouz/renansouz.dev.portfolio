@@ -63,7 +63,7 @@
   "showcase": {
     "kicker": "Vitrine",
     "title": "Projetos por setor",
-    "lead": "Escolha um ramo e veja como ficou.",
+    "lead": "Cada projeto abre como um vídeo curto: as telas principais, do topo ao fim.",
     "view": "Ver projeto",
     "want": "Quero um site assim",
     "pause": "Pausar",
@@ -75,29 +75,25 @@
       "em-uso": "Em uso",
       "estudo": "Estudo"
     },
-    "wantSystem": "Quero um sistema assim"
+    "wantSystem": "Quero um sistema assim",
+    "quality": "Em todo projeto",
+    "pillars": [
+      "Desempenho",
+      "Acessibilidade",
+      "SEO",
+      "Tecnologia atual"
+    ],
+    "prev": "Projeto anterior",
+    "next": "Próximo projeto",
+    "screens": "telas"
   },
   "sectors": {
-    "restaurantes": "Restaurantes",
-    "franquias": "Franquias",
-    "industria": "Indústria",
-    "coaching": "Coaching",
-    "varejo": "Lojas e varejo",
-    "eventos": "Eventos",
-    "apps": "Apps",
+    "restaurantes": "Restaurantes e bares",
+    "beleza-bem-estar": "Beleza e bem-estar",
+    "comercio": "Lojas e comércio",
+    "apps": "Aplicativos",
     "sistemas-ia": "Sistemas e IA",
-    "outros": "Outros",
-    "turismo": "Turismo e intercâmbio",
-    "conteudo": "Blogs e conteúdo",
-    "saude": "Saúde e clínicas",
-    "servicos": "Serviços locais",
-    "educacao": "Educação",
-    "imobiliario": "Imóveis",
-    "financas": "Finanças",
-    "cafe-bistro": "Cafés e bistrôs",
-    "barbearia": "Barbearias",
-    "academia": "Academias",
-    "pet": "Pet shops"
+    "outros": "Outros"
   },
   "services": {
     "kicker": "Serviços",

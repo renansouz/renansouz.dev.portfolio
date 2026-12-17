@@ -1,6 +1,6 @@
 {
   "title": "Café & Bistrô",
-  "sector": "cafe-bistro",
+  "sector": "restaurantes",
   "country": "BR",
   "city": "Rio de Janeiro",
   "year": 2026,
@@ -20,22 +20,13 @@
   },
   "destaques": {
     "pt": [
-      "Desempenho 100",
-      "Cardápio com busca",
-      "Aberto agora",
-      "Rota em 1 toque"
+      "Desempenho 100"
     ],
     "en": [
-      "Performance 100",
-      "Searchable menu",
-      "Open now",
-      "One-tap directions"
+      "Performance 100"
     ],
     "es": [
-      "Rendimiento 100",
-      "Menú con buscador",
-      "Abierto ahora",
-      "Ruta en 1 toque"
+      "Rendimiento 100"
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "title": "Pipomy",
-  "sector": "pet",
+  "sector": "comercio",
   "country": "BR",
   "city": "Rio de Janeiro",
   "year": 2026,
@@ -17,22 +17,5 @@
     "pt": "Serviços, horários e busca e leva num lugar só, e cada botão vira agendamento no WhatsApp.",
     "en": "Services, hours and pick-up in one place, and every button becomes a WhatsApp booking.",
     "es": "Servicios, horarios y recogida en un solo lugar, y cada botón se convierte en una reserva por WhatsApp."
-  },
-  "destaques": {
-    "pt": [
-      "Agenda no WhatsApp",
-      "Aberto agora",
-      "Busca e leva"
-    ],
-    "en": [
-      "WhatsApp booking",
-      "Open now",
-      "Pick-up and drop-off"
-    ],
-    "es": [
-      "Reserva por WhatsApp",
-      "Abierto ahora",
-      "Recogida y entrega"
-    ]
   }
 }

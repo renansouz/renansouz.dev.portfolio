@@ -1,6 +1,6 @@
 {
   "title": "Barbearia Seu Getúlio",
-  "sector": "barbearia",
+  "sector": "beleza-bem-estar",
   "country": "BR",
   "city": "Rio de Janeiro",
   "year": 2026,
@@ -20,19 +20,13 @@
   },
   "destaques": {
     "pt": [
-      "Desempenho 98–99",
-      "Acessibilidade 100",
-      "Agenda em 2 toques"
+      "Acessibilidade 100"
     ],
     "en": [
-      "Performance 98–99",
-      "Accessibility 100",
-      "Book in 2 taps"
+      "Accessibility 100"
     ],
     "es": [
-      "Rendimiento 98–99",
-      "Accesibilidad 100",
-      "Reserva en 2 toques"
+      "Accesibilidad 100"
     ]
   }
 }

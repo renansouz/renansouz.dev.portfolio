@@ -1,6 +1,6 @@
 {
   "title": "Brave Academias",
-  "sector": "academia",
+  "sector": "beleza-bem-estar",
   "country": "BR",
   "city": "Rio de Janeiro e Niterói",
   "year": 2026,
@@ -20,19 +20,13 @@
   },
   "destaques": {
     "pt": [
-      "Desempenho 97–100",
-      "Acessibilidade 100",
-      "WhatsApp por unidade"
+      "Acessibilidade 100"
     ],
     "en": [
-      "Performance 97–100",
-      "Accessibility 100",
-      "WhatsApp per location"
+      "Accessibility 100"
     ],
     "es": [
-      "Rendimiento 97–100",
-      "Accesibilidad 100",
-      "WhatsApp por local"
+      "Accesibilidad 100"
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "title": "Dengo Cocktails",
-  "sector": "eventos",
+  "sector": "restaurantes",
   "country": "US",
   "city": "South Florida",
   "year": 2026,
@@ -17,22 +17,5 @@
     "pt": "Do site ao pedido de orçamento no WhatsApp em poucos toques, em inglês e português.",
     "en": "From the site to a WhatsApp quote request in a few taps, in English and Portuguese.",
     "es": "Del sitio al pedido de presupuesto por WhatsApp en pocos toques, en inglés y portugués."
-  },
-  "destaques": {
-    "pt": [
-      "Bilíngue",
-      "Orçamento no WhatsApp",
-      "Feito para o celular"
-    ],
-    "en": [
-      "Bilingual",
-      "WhatsApp quotes",
-      "Built for mobile"
-    ],
-    "es": [
-      "Bilingüe",
-      "Presupuesto por WhatsApp",
-      "Hecho para el móvil"
-    ]
   }
 }

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { lang as rootLang } from "next/root-params";
 import { locales, localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { COUNTRY_FLAGS, getProject, getProjects } from "@/lib/projects";
+import { COUNTRY_FLAGS, SECTOR_COLORS, getProject, getProjects, measureReel } from "@/lib/projects";
 import { site, whatsappLink } from "@/lib/site";
 import { JsonLd, PERSON_ID } from "@/lib/jsonld";
 import { PageTransition } from "@/components/page-transition";
@@ -177,7 +177,9 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/projeto
               title={p.title}
               summary={p.summary}
               theme={p.theme}
-              media={p.media}
+              reel={await measureReel(p.reel)}
+              kicker={`${t.sectors[p.sector]} · ${p.city}`}
+              dot={SECTOR_COLORS[p.sector]}
               live={p.links.live}
               openLabel={t.projects.visit}
             />

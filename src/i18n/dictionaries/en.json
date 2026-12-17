@@ -63,7 +63,7 @@
   "showcase": {
     "kicker": "Showcase",
     "title": "Work by industry",
-    "lead": "Pick an industry and see how it turned out.",
+    "lead": "Each project plays like a short film: the key screens, top to bottom.",
     "view": "See project",
     "want": "I want one like this",
     "pause": "Pause",
@@ -75,29 +75,25 @@
       "em-uso": "In use",
       "estudo": "Study"
     },
-    "wantSystem": "I want a system like this"
+    "wantSystem": "I want a system like this",
+    "quality": "In every project",
+    "pillars": [
+      "Performance",
+      "Accessibility",
+      "SEO",
+      "Modern stack"
+    ],
+    "prev": "Previous project",
+    "next": "Next project",
+    "screens": "screens"
   },
   "sectors": {
-    "restaurantes": "Restaurants",
-    "franquias": "Franchises",
-    "industria": "Industry",
-    "coaching": "Coaching",
-    "varejo": "Retail",
-    "eventos": "Events",
+    "restaurantes": "Restaurants & bars",
+    "beleza-bem-estar": "Beauty & wellness",
+    "comercio": "Shops & retail",
     "apps": "Apps",
     "sistemas-ia": "Systems & AI",
-    "outros": "Other",
-    "turismo": "Travel and study abroad",
-    "conteudo": "Blogs and content",
-    "saude": "Health and clinics",
-    "servicos": "Local services",
-    "educacao": "Education",
-    "imobiliario": "Real estate",
-    "financas": "Finance",
-    "cafe-bistro": "Cafés and bistros",
-    "barbearia": "Barbershops",
-    "academia": "Gyms",
-    "pet": "Pet care"
+    "outros": "Other"
   },
   "services": {
     "kicker": "Services",

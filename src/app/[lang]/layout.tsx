@@ -48,8 +48,7 @@ export const viewport: Viewport = { themeColor: "#F3EEE4" };
 
 // Decide antes da primeira pintura se a intro aparece: só na home, só na primeira visita,
 // nunca com "reduzir movimento". ?intro=1 força para testar.
-// Abertura de projeto: esconde antes de pintar se o projeto já foi aberto nesta sessão.
-const introScript = `(function(){try{var d=document.documentElement,s=location.search;var force=s.indexOf('intro=1')>-1;var home=/^\\/(en|es)?\\/?$/.test(location.pathname);var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!force&&(!home||rm||localStorage.getItem('rs-intro')))d.setAttribute('data-intro','skip');var m=location.pathname.match(/\\/projetos\\/([^\\/]+)/);if(m&&sessionStorage.getItem('rs-pl:'+decodeURIComponent(m[1]))==='1')d.setAttribute('data-pl','skip')}catch(e){}})()`;
+const introScript = `(function(){try{var d=document.documentElement,s=location.search;var force=s.indexOf('intro=1')>-1;var home=/^\\/(en|es)?\\/?$/.test(location.pathname);var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!force&&(!home||rm||localStorage.getItem('rs-intro')))d.setAttribute('data-intro','skip')}catch(e){}})()`;
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const l = await rootLang();

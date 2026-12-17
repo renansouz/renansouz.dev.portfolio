@@ -2,31 +2,31 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import type { Locale } from "@/i18n/config";
+import { DESK_FRAME, PHONE_FRAME, type Shot } from "./reel";
+
+export type { Shot };
 
 export const SECTORS = [
-  // Ordem das abas. Setor sem projeto não aparece. Para um ramo novo, some aqui e nos 3 dicionários.
+  // Ordem das abas da vitrine. Poucas e amplas: cada uma junta 2 ou 3 projetos parecidos, o resto vai para "outros".
+  // Categoria sem projeto não aparece. Para uma nova, some aqui, em SECTOR_COLORS e nos 3 dicionários.
   "restaurantes",
-  "cafe-bistro",
-  "barbearia",
-  "academia",
-  "pet",
-  "franquias",
-  "varejo",
-  "saude",
-  "servicos",
-  "industria",
-  "coaching",
-  "eventos",
-  "turismo",
-  "educacao",
-  "imobiliario",
-  "financas",
+  "beleza-bem-estar",
+  "comercio",
   "apps",
   "sistemas-ia",
-  "conteudo",
   "outros",
 ] as const;
 export type Sector = (typeof SECTORS)[number];
+
+/** Bolinha de cor de cada categoria (vitrine e lista de projetos). */
+export const SECTOR_COLORS: Record<Sector, string> = {
+  restaurantes: "#E5484D",
+  "beleza-bem-estar": "#D6409F",
+  comercio: "#30A46C",
+  apps: "#3E63DD",
+  "sistemas-ia": "#F2B705",
+  outros: "#8B8D98",
+};
 
 // "em-breve": pronto, mas ainda sem deploy (sem selo no site). Assim que o project.json ganhar "url", vira "no-ar" sozinho.
 export const STATUSES = ["prototipo", "no-ar", "em-uso", "estudo", "em-breve"] as const;
@@ -66,6 +66,8 @@ export type Project = {
   /** Objetivos de Desenvolvimento Sustentável da ONU, de 1 a 17. */
   ods: number[];
   media: { desktop?: string; mobile?: string; loop?: string; poster?: string };
+  /** Telas do "vídeo" da vitrine, na ordem. Vem de reel/desktop-1.webp, reel/mobile-1.webp…; sem a pasta, usa desktop + mobile. */
+  reel: Shot[];
 };
 
 /** Projeto já com o texto no idioma pedido, pronto para ir ao cliente. */
@@ -76,6 +78,56 @@ export type LocalizedProject = Omit<Project, "summary" | "details" | "credit" | 
   /** Selos no idioma pedido; sem eles, vazio. */
   destaques: string[];
 };
+
+
+/** Largura e altura de .webp, .png ou .jpg lendo só o cabeçalho. */
+function imageSize(file: string): { w: number; h: number } | null {
+  try {
+    // Lido como texto latin1 (1 byte por caractere) e sem Buffer: no dev, ler como Buffer
+    // dispara o aviso de "valor instável durante o prerender" do Next.
+    const s = fs.readFileSync(file, "latin1");
+    const u8 = (i: number) => s.charCodeAt(i) & 0xff;
+    const le16 = (i: number) => u8(i) | (u8(i + 1) << 8);
+    const le24 = (i: number) => le16(i) | (u8(i + 2) << 16);
+    const be16 = (i: number) => (u8(i) << 8) | u8(i + 1);
+    const be32 = (i: number) => ((u8(i) << 24) >>> 0) + (u8(i + 1) << 16) + (u8(i + 2) << 8) + u8(i + 3);
+    if (s.slice(0, 4) === "RIFF" && s.slice(8, 12) === "WEBP") {
+      const c = s.slice(12, 16);
+      if (c === "VP8X") return { w: 1 + le24(24), h: 1 + le24(27) };
+      if (c === "VP8 ") return { w: le16(26) & 0x3fff, h: le16(28) & 0x3fff };
+      const v = (le16(21) | (le16(23) << 16)) >>> 0;
+      return { w: (v & 0x3fff) + 1, h: ((v >>> 14) & 0x3fff) + 1 };
+    }
+    if (s.slice(1, 4) === "PNG") return { w: be32(16), h: be32(20) };
+    if (u8(0) === 0xff && u8(1) === 0xd8) {
+      let i = 2;
+      while (i + 9 < s.length) {
+        const marker = u8(i + 1);
+        if (marker >= 0xc0 && marker <= 0xc3) return { w: be16(i + 7), h: be16(i + 5) };
+        i += 2 + be16(i + 2);
+      }
+    }
+  } catch {}
+  return null;
+}
+
+const ratio = (url: string, fallback: number) => {
+  const s = imageSize(path.join(process.cwd(), "public", url));
+  return s ? s.h / s.w : fallback;
+};
+
+/**
+ * Mede as telas do vídeo (quanto cada uma precisa rolar). Em cache de propósito:
+ * ler arquivo durante a renderização faz o Next acusar "valor instável no prerender" no dev.
+ */
+export async function measureReel(reel: Shot[]): Promise<Shot[]> {
+  "use cache";
+  return reel.map((s) => ({
+    ...s,
+    dr: s.d ? ratio(s.d, DESK_FRAME) : DESK_FRAME,
+    mr: s.m ? ratio(s.m, PHONE_FRAME) : PHONE_FRAME,
+  }));
+}
 
 const ROOT = path.join(process.cwd(), "public", "projects");
 
@@ -125,6 +177,26 @@ function readProject(slug: string): Project {
     return ext ? `/projects/${slug}/${base}.${ext}` : undefined;
   };
   const IMG = ["webp", "png", "jpg", "jpeg"];
+  const desktop = find("desktop", IMG);
+  const mobile = find("mobile", IMG);
+
+  // reel/desktop-1.webp, reel/desktop-2.webp… (e mobile-N com o mesmo número). Sem pasta: uma tela só, a página inteira.
+  const reelDir = path.join(ROOT, slug, "reel");
+  let reel: Shot[] = [];
+  if (fs.existsSync(reelDir)) {
+    const files = fs.readdirSync(reelDir);
+    const nums = [...new Set(files.map((f) => f.match(/^desktop-(\d+)\.(webp|png|jpe?g)$/)?.[1]).filter(Boolean) as string[])].sort((a, b) => +a - +b);
+    reel = nums.map((n) => {
+      const d = files.find((f) => new RegExp(`^desktop-${n}\\.`).test(f));
+      const m = files.find((f) => new RegExp(`^mobile-${n}\\.`).test(f));
+      const du = d && `/projects/${slug}/reel/${d}`;
+      const mu = m && `/projects/${slug}/reel/${m}`;
+      return { d: du, dr: DESK_FRAME, m: mu, mr: PHONE_FRAME };
+    });
+  }
+  // As proporções reais vêm depois, de measureReel().
+  if (!reel.length) reel = [{ d: desktop, dr: DESK_FRAME, m: mobile, mr: PHONE_FRAME }];
+
   return {
     slug,
     title: String(raw.title),
@@ -146,11 +218,12 @@ function readProject(slug: string): Project {
     stack: stack as string[],
     ods: ods as number[],
     media: {
-      desktop: find("desktop", IMG),
-      mobile: find("mobile", IMG),
+      desktop,
+      mobile,
       loop: find("loop", ["mp4", "webm"]),
       poster: find("poster", IMG),
     },
+    reel,
   };
 }
 

@@ -133,9 +133,6 @@ html[data-intro="skip"] #intro {
 #project-loader[data-leaving] {
   animation: pl-skip 320ms var(--ease-in-out) forwards;
 }
-html[data-pl="skip"] #project-loader {
-  display: none;
-}
 .pl-img {
   animation: pl-zoom 1240ms var(--ease-out) both;
 }
