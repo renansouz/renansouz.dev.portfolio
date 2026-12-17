@@ -2,17 +2,20 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
+import { motion } from "motion/react";
 import { useMedia } from "@/lib/use-media";
 import type { LiquidReveal } from "@/lib/liquid-reveal";
 
+const PHOTO = "/renan/foto-alinhada.webp";
+
 /**
  * Ilustração por cima, foto real por baixo.
- * Com o mouse, bolhas líquidas (WebGL) seguem o cursor e revelam a foto; quando o
- * mouse para ou sai, a mancha se desfaz. O efeito carrega sob demanda, depois da abertura; até lá, ou sem
- * WebGL, ou com prefers-reduced-motion, vale o círculo de borda suave em CSS.
+ * Com o mouse, tinta líquida (WebGL) segue o cursor, estica com a velocidade e revela
+ * a foto; parou ou saiu, ela se desfaz. Carrega sob demanda (folga do navegador ou
+ * primeiro hover). Com "reduzir movimento" ou sem WebGL, a foto inteira aparece com fade.
  * No celular fica só a ilustração (piscando e respirando), sem foto.
- * Troque public/renan/ilustracao.webp e photo.webp (mesmo tamanho e mesma pose).
+ * foto-alinhada.webp é a foto-pescoco.webp ajustada para casar com a ilustração
+ * (óculos, olhos e boca no mesmo lugar). Mesmo tamanho: 900x1125.
  */
 export function Portrait({
   play,
@@ -30,30 +33,39 @@ export function Portrait({
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const liquidRef = useRef<LiquidReveal | null>(null);
-  const [liquid, setLiquid] = useState(false);
 
-  // Efeito líquido: só com mouse e sem reduced-motion, carregado quando o navegador folga
+  const [failed, setFailed] = useState(false);
+  const loadRef = useRef<() => void>(() => {});
+
+  // Efeito líquido: só com mouse e sem reduced-motion. Carrega na folga do navegador
+  // ou no primeiro hover, o que vier antes.
   useEffect(() => {
     if (!play || touch || reduce) return;
     let alive = true;
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
-    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const id = idle(async () => {
+    let started = false;
+    const load = async () => {
+      if (started) return;
+      started = true;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const { createLiquidReveal } = await import("@/lib/liquid-reveal");
-      const fx = await createLiquidReveal(canvas, "/renan/foto-pescoco.webp").catch(() => null);
+      const fx = await createLiquidReveal(canvas, PHOTO).catch(() => null);
       if (!alive) return fx?.destroy();
-      if (!fx) return;
+      if (!fx) return setFailed(true);
       liquidRef.current = fx;
-      setLiquid(true);
-    });
+      if (ref.current?.matches(":hover")) fx.active(true);
+    };
+    loadRef.current = load;
+    const id = window.setTimeout(() => {
+      if ("requestIdleCallback" in window) window.requestIdleCallback(() => load());
+      else load();
+    }, 900);
     return () => {
       alive = false;
-      cancel(id);
+      window.clearTimeout(id);
+      loadRef.current = () => {};
       liquidRef.current?.destroy();
       liquidRef.current = null;
-      setLiquid(false);
     };
   }, [play, touch, reduce]);
 
@@ -76,23 +88,11 @@ export function Portrait({
     return () => window.clearTimeout(t);
   }, [play, reduce]);
 
-  const mx = useMotionValue(50);
-  const my = useMotionValue(35);
-  const sx = useSpring(mx, { stiffness: 220, damping: 28, mass: 0.5 });
-  const sy = useSpring(my, { stiffness: 220, damping: 28, mass: 0.5 });
-  const r = useSpring(0, { stiffness: 160, damping: 22 });
-  const inner = useMotionValue(0);
-  const mask = useMotionTemplate`radial-gradient(circle ${r}px at ${sx}% ${sy}%, #000 ${inner}%, transparent 100%)`;
-
-  useEffect(() => r.on("change", (v) => inner.set(v > 600 ? 96 : 62)), [r, inner]);
-
   const move = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
     const b = ref.current.getBoundingClientRect();
     const x = (e.clientX - b.left) / b.width;
     const y = (e.clientY - b.top) / b.height;
-    mx.set(x * 100);
-    my.set(y * 100);
     liquidRef.current?.pointer(x, y);
   };
 
@@ -104,12 +104,11 @@ export function Portrait({
       onPointerEnter={(e) => {
         if (e.pointerType !== "mouse") return;
         setHinted(true);
-        r.set(150);
+        loadRef.current();
         move(e);
         liquidRef.current?.active(true);
       }}
       onPointerLeave={() => {
-        r.set(0);
         liquidRef.current?.active(false);
       }}
       role="img"
@@ -132,13 +131,20 @@ export function Portrait({
           sizes="(max-width: 1024px) 80vw, 560px"
           className={`object-contain object-bottom ${blink ? "opacity-100" : "opacity-0"}`}
         />
+        {/* dentro do mesmo "respiro" da ilustração, para as duas camadas andarem juntas */}
+        {!touch && !reduce && !failed && (
+          <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
+        )}
+        {!touch && (reduce || failed) && (
+          <Image
+            src={PHOTO}
+            alt=""
+            fill
+            sizes="560px"
+            className="object-contain object-bottom opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          />
+        )}
       </motion.div>
-      {!touch && !liquid && (
-        <motion.div className="absolute inset-0" style={{ WebkitMaskImage: mask, maskImage: mask }}>
-          <Image src="/renan/foto-pescoco.webp" alt="" fill sizes="560px" className="object-contain object-bottom" />
-        </motion.div>
-      )}
-      {!touch && !reduce && <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />}
 
       {!touch && (
       <motion.span
