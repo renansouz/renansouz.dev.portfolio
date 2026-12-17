@@ -4,13 +4,10 @@
   "country": "BR",
   "city": "Rio de Janeiro",
   "year": 2026,
-  "status": "prototipo",
+  "status": "em-breve",
   "kind": "cliente",
   "order": 1,
   "vitrine": true,
-  "links": {
-    "live": "https://malvadao-prototipo.vercel.app"
-  },
   "theme": {
     "bg": "#111111",
     "fg": "#F5F1E8",

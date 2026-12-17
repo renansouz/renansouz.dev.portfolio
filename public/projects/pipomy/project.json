@@ -1,0 +1,27 @@
+{
+  "title": "Pipomy",
+  "sector": "pet",
+  "country": "BR",
+  "city": "Rio de Janeiro",
+  "year": 2026,
+  "status": "em-breve",
+  "kind": "cliente",
+  "order": 1,
+  "vitrine": true,
+  "publicado": false,
+  "theme": {
+    "bg": "#FFF8FB",
+    "fg": "#24071A",
+    "accent": "#E5007E"
+  },
+  "summary": {
+    "pt": "Banho e tosa na Ilha do Governador que vivia só do Instagram. A página reúne serviços, horários e o busca e leva, e cada botão abre o WhatsApp com a mensagem do serviço.",
+    "en": "A pet grooming shop in Rio de Janeiro that lived only on Instagram. The page brings together services, hours and pick-up and drop-off, and every button opens WhatsApp with that service's message.",
+    "es": "Peluquería canina en Río de Janeiro que solo vivía en Instagram. La página reúne servicios, horarios y el servicio de recogida, y cada botón abre WhatsApp con el mensaje del servicio."
+  },
+  "details": {
+    "pt": "Abertura feita a partir do logo: a linha de batimento se desenha e o coração pulsa. Serviços em cartões que se empilham, galeria de cenários temáticos e uma van que percorre a rota do busca e leva. A tabela de horários mostra se a loja está aberta.",
+    "en": "An opening built from the logo: the heartbeat line draws itself and the heart pulses. Services on stacking cards, a gallery of themed photo sets and a van that drives the pick-up route. The hours table shows whether the shop is open.",
+    "es": "Apertura hecha a partir del logo: la línea del latido se dibuja y el corazón late. Servicios en tarjetas que se apilan, galería de escenarios temáticos y una furgoneta que recorre la ruta de recogida. La tabla de horarios muestra si la tienda está abierta."
+  }
+}

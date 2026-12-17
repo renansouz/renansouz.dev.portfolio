@@ -1,0 +1,27 @@
+{
+  "title": "Brave Academias",
+  "sector": "academia",
+  "country": "BR",
+  "city": "Rio de Janeiro e Niterói",
+  "year": 2026,
+  "status": "em-breve",
+  "kind": "cliente",
+  "order": 1,
+  "vitrine": true,
+  "publicado": false,
+  "theme": {
+    "bg": "#0D0D0F",
+    "fg": "#F3F1EC",
+    "accent": "#E50B1A"
+  },
+  "summary": {
+    "pt": "Rede com quatro academias na Ilha do Governador e em Niterói. O site mostra o que cada marca oferece, ajuda a escolher a certa e leva ao WhatsApp da unidade.",
+    "en": "A chain of four gyms in Rio de Janeiro and Niterói. The site shows what each brand offers, helps people pick the right one and takes them to that location's WhatsApp.",
+    "es": "Red de cuatro gimnasios en Río de Janeiro y Niterói. El sitio muestra lo que ofrece cada marca, ayuda a elegir la adecuada y lleva al WhatsApp de cada local."
+  },
+  "details": {
+    "pt": "Abertura em que o B da marca vira janela para a página. Seletor \"Qual Brave é para você?\" e comparação entre os planos, cada marca com sua cor. Lighthouse no celular: desempenho de 97 a 100 e acessibilidade 100.",
+    "en": "An opening where the brand's B becomes a window into the page. A \"Which Brave is for you?\" picker and a plan comparison, each brand in its own colour. Mobile Lighthouse: performance 97 to 100, accessibility 100.",
+    "es": "Apertura en la que la B de la marca se convierte en ventana a la página. Selector \"¿Qué Brave es para ti?\" y comparación de planes, cada marca con su color. Lighthouse en móvil: rendimiento de 97 a 100 y accesibilidad 100."
+  }
+}

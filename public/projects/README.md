@@ -9,6 +9,7 @@
    - `links.repo`: o GitHub (opcional).
    - `stack`, `ods`, `details`, `credit`: opcionais.
    - `vitrine: true` coloca o projeto na vitrine da página inicial.
+   - `publicado: false` esconde o projeto do site publicado (lista, vitrine, página, sitemap). Ele continua aparecendo no `npm run dev` para você revisar. Para liberar, apague a linha ou troque para `true`.
    - `summary.en` e `summary.es` são opcionais. Sem eles, o projeto não aparece naquele idioma.
 3. Mídias na mesma pasta (todas opcionais; sem elas o site desenha uma tela provisória):
    - `desktop.webp`: print do computador, 1440 px de largura. Basta o topo e mais 2 ou 3 telas: o resto a pessoa vê no app. O topo também é a imagem da abertura em tela cheia, então capriche nele.

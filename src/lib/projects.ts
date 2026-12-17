@@ -50,6 +50,8 @@ export type Project = {
   kind: string;
   order: number;
   vitrine: boolean;
+  /** false esconde o projeto do site publicado (lista, vitrine, página, sitemap). Padrão: true. */
+  publicado: boolean;
   /** Endereço do site no ar. Vem de "url" (ou do antigo "links.live"). Sem ele, não há botão de visitar. */
   links: { live?: string; repo?: string };
   /** true quando o status é "em-breve" e ainda não há url: card com selo e página sem botão de visitar. */
@@ -74,6 +76,12 @@ export type LocalizedProject = Omit<Project, "summary" | "details" | "credit"> &
 };
 
 const ROOT = path.join(process.cwd(), "public", "projects");
+
+/**
+ * Projetos com "publicado": false só aparecem no `npm run dev`, para você revisar.
+ * No build de produção somem de tudo. Para conferir um build local com eles: MOSTRAR_ESCONDIDOS=1 npm run build.
+ */
+const SHOW_HIDDEN = process.env.NODE_ENV !== "production" || process.env.MOSTRAR_ESCONDIDOS === "1";
 
 function fail(slug: string, msg: string): never {
   throw new Error(`[projetos] public/projects/${slug}/project.json: ${msg}`);
@@ -124,6 +132,7 @@ function readProject(slug: string): Project {
     kind: String(raw.kind ?? "cliente"),
     order: Number(raw.order ?? 99),
     vitrine: Boolean(raw.vitrine),
+    publicado: raw.publicado !== false,
     links,
     soon: status === "em-breve",
     theme: (raw.theme as Project["theme"]) ?? { bg: "#0E2A3A", fg: "#F3EEE4", accent: "#F2B705" },
@@ -147,6 +156,7 @@ export function getAllProjects(): Project[] {
     .readdirSync(ROOT, { withFileTypes: true })
     .filter((d) => d.isDirectory() && !d.name.startsWith("_"))
     .map((d) => readProject(d.name))
+    .filter((p) => p.publicado || SHOW_HIDDEN)
     .sort((a, b) => a.order - b.order || b.year - a.year);
 }
 

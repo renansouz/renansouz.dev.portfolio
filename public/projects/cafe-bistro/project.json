@@ -1,0 +1,27 @@
+{
+  "title": "Café & Bistrô",
+  "sector": "cafe-bistro",
+  "country": "BR",
+  "city": "Rio de Janeiro",
+  "year": 2026,
+  "status": "em-breve",
+  "kind": "cliente",
+  "order": 1,
+  "vitrine": true,
+  "publicado": false,
+  "theme": {
+    "bg": "#1E110B",
+    "fg": "#F0E8D3",
+    "accent": "#C19A58"
+  },
+  "summary": {
+    "pt": "Café e bistrô com duas unidades no Rio. O cardápio, que era uma arte no Instagram, virou lista com preço e busca, e cada unidade mostra se está aberta e como chegar.",
+    "en": "A café and bistro with two locations in Rio. The menu, once an image on Instagram, became a searchable list with prices, and each location shows whether it is open and how to get there.",
+    "es": "Café y bistró con dos locales en Río. El menú, que era una imagen en Instagram, pasó a ser una lista con precios y buscador, y cada local muestra si está abierto y cómo llegar."
+  },
+  "details": {
+    "pt": "Abertura em que o símbolo do logo sobe como vapor até o título. Cardápio completo das duas unidades, separado por categoria, sem PDF e sem zoom. Nota 100 de desempenho no celular (Lighthouse, página inicial).",
+    "en": "An opening where the logo symbol rises like steam into the headline. The full menu of both locations, split by category, with no PDF and no zooming. Mobile performance score of 100 (Lighthouse, home page).",
+    "es": "Apertura en la que el símbolo del logo sube como vapor hasta el título. Menú completo de los dos locales, por categoría, sin PDF y sin zoom. Puntuación de rendimiento 100 en el móvil (Lighthouse, página de inicio)."
+  }
+}
